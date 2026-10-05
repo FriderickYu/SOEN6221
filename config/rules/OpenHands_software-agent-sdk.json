@@ -1,0 +1,117 @@
+{
+ "repo": "OpenHands/software-agent-sdk",
+ "exclude": [
+  "^\\.github/(?!run-eval/|workflows/(run-eval|cancel-eval|integration-runner)\\.yml$)",
+  "^\\.(agents|openhands|claude|pr|vscode|devcontainer)/",
+  "(^|/)(AGENTS|CLAUDE|README|CONTRIBUTING|DEVELOPMENT|CHANGELOG|TESTING|BEHAVIOR_TESTS|README-RELEASE)\\.md$",
+  "^(?!tests/|openhands-tools/openhands/tools/preset/subagents/).*\\.(md|rst)$",
+  "^examples/",
+  "^docs?/",
+  "^scripts/",
+  "^clients/typescript/(example|examples|docs|scripts|config)/",
+  "^clients/typescript/src/generated/",
+  "(^|/)(uv\\.lock|package-lock\\.json|poetry\\.lock|yarn\\.lock|pnpm-lock\\.yaml)$",
+  "(^|/)(pyproject\\.toml|setup\\.py|setup\\.cfg|MANIFEST\\.in|Makefile|LICENSE|MAINTAINERS|\\.python-version|\\.gitignore|\\.dockerignore|\\.pre-commit-config\\.yaml|\\.prettierrc|package\\.json|tsconfig\\.json|eslint\\.config\\.mjs|vitest(\\.integration)?\\.config\\.ts|endpoint-audit\\.config\\.json)$",
+  "(^|/)py\\.typed$",
+  "(^|/)Dockerfile$|/docker/build\\.py$|\\.spec$",
+  "^openhands-workspace/openhands/workspace/agent_sandbox/(deploy|testing)/"
+ ],
+ "eval": [
+  "^tests/integration/(tests/|utils/(?!test_)|api_compliance/)",
+  "^tests/integration/(run_infer\\.(py|sh)|base\\.py|behavior_utils\\.py|early_stopper\\.py|schemas\\.py)$",
+  "^\\.github/run-eval/",
+  "^\\.github/workflows/(run-eval|cancel-eval|integration-runner)\\.yml$",
+  "(^|/)(evals?|evaluation|benchmarks?)/"
+ ],
+ "test": [
+  "^(.+/)?tests/(.+/)?(test_[^/]+|[^/]+_test)\\.py$",
+  "^(.+/)?tests/(.+/)?conftest\\.py$",
+  "(^|/)__tests__/(.+/)?[^/]+\\.(test|spec)\\.[cm]?[jt]sx?$",
+  "\\.(test|spec)\\.[cm]?[jt]sx?$"
+ ],
+ "test_support": [
+  "^tests/",
+  "(^|/)__tests__/"
+ ],
+ "tool": [
+  "^openhands-tools/openhands/tools/(?!preset/subagents/)",
+  "^openhands-sdk/openhands/sdk/tool/",
+  "^openhands-sdk/openhands/sdk/mcp/(?!oauth\\.py$)"
+ ],
+ "workflow": [
+  "^openhands-sdk/openhands/sdk/agent/(?!acp_tracing\\.py$|acp_file_credentials\\.py$|prompts/)",
+  "^openhands-sdk/openhands/sdk/conversation/(base|conversation|state|stuck_detector|cancellation)\\.py$",
+  "^openhands-sdk/openhands/sdk/conversation/impl/local_conversation\\.py$",
+  "^openhands-sdk/openhands/sdk/conversation/goal/(?!prompts\\.py$)",
+  "^openhands-sdk/openhands/sdk/context/condenser/(?!prompts/)",
+  "^openhands-sdk/openhands/sdk/context/view/",
+  "^openhands-sdk/openhands/sdk/subagent/",
+  "^openhands-sdk/openhands/sdk/critic/",
+  "^openhands-sdk/openhands/sdk/hooks/",
+  "^openhands-sdk/openhands/sdk/security/confirmation_policy\\.py$",
+  "^openhands-tools/openhands/tools/(delegate|task|workflow)/"
+ ],
+ "prompt_file": [
+  "^openhands-(sdk|tools)/openhands/.+\\.(j2|jinja2?)$",
+  "^openhands-(sdk|tools)/openhands/.+/prompts/",
+  "^openhands-(sdk|tools)/openhands/.+/prompts\\.py$",
+  "^openhands-tools/openhands/tools/preset/subagents/[^/]+\\.md$",
+  "^openhands-sdk/openhands/sdk/llm/mixins/fn_call_(converter|examples)\\.py$",
+  "^openhands-tools/openhands/tools/terminal/descriptions\\.py$"
+ ],
+ "prompt_inline": {
+  "file_regex": [
+   "^openhands-tools/openhands/tools/.+/(definition|descriptions|impl|executor)\\.py$",
+   "^openhands-tools/openhands/tools/preset/[^/]+\\.py$",
+   "^openhands-sdk/openhands/sdk/tool/(builtins/[^/]+|tool|schema|client_tool)\\.py$",
+   "^openhands-sdk/openhands/sdk/mcp/(tool|definition|utils)\\.py$",
+   "^openhands-sdk/openhands/sdk/agent/(base|agent|acp_agent|utils|critic_mixin)\\.py$",
+   "^openhands-sdk/openhands/sdk/context/(agent_context|memory)\\.py$",
+   "^openhands-sdk/openhands/sdk/context/condenser/[^/]+\\.py$",
+   "^openhands-sdk/openhands/sdk/conversation/(impl/local_conversation|stuck_detector|title_utils)\\.py$",
+   "^openhands-sdk/openhands/sdk/conversation/goal/[^/]+\\.py$",
+   "^openhands-sdk/openhands/sdk/critic/.+\\.py$",
+   "^openhands-sdk/openhands/sdk/subagent/[^/]+\\.py$",
+   "^openhands-sdk/openhands/sdk/event/llm_convertible/[^/]+\\.py$",
+   "^openhands-sdk/openhands/sdk/security/(llm_analyzer|toolshield_llm_analyzer|risk)\\.py$",
+   "^openhands-sdk/openhands/sdk/llm/cleanup_profile\\.py$"
+  ],
+  "diff_line_regex": [
+   "^[+-](?!\\s*#)\\s*_?[A-Z][A-Z0-9_]*(PROMPT|DESCRIPTION|INSTRUCTIONS?|GUIDANCE|EXAMPLES?|SUFFIX|PREFIX|TEMPLATE|SOUL|HINT)S?(?!_(ID|KEY|DIR|PATH|LEN|RETRIES|DELAYS|PATTERNS|MODELS)\\b)(_[A-Z0-9]+)*\\s*(:[^=]+)?=\\s*(\\(|\\{|\\[|[rRfF]{0,2}[\\\"'])",
+   "^[+-](?!\\s*#).*\\b(system_prompt|system_message|system_prompt_kwargs|system_prompt_filename|user_prompt|summary_prompt|instructions?|prompt_guidance|description)\\s*=(?!=)",
+   "^[+-]\\s*[rRfF]{0,2}[\\\"'](You |Use |Do not |Don't |Never |NEVER |Always |ALWAYS |IMPORTANT|NOTE:|Note:|When |If you |Make sure |Only |Prefer |Avoid )",
+   "^[+-].*<(/?)(IMPORTANT|SYSTEM|ROLE|EXTRA_INFO|TASK|objective|transcript|system-reminder)[^>]*>"
+  ]
+ },
+ "skill_paths": [
+  "^openhands-sdk/openhands/sdk/skills/",
+  "^openhands-sdk/openhands/sdk/context/skills/",
+  "^openhands-sdk/openhands/sdk/plugin/",
+  "^openhands-sdk/openhands/sdk/marketplace/",
+  "^openhands-sdk/openhands/sdk/extensions/",
+  "^openhands-sdk/openhands/sdk/tool/builtins/invoke_skill\\.py$",
+  "^openhands-sdk/openhands/sdk/context/prompts/templates/skill_knowledge_info\\.j2$",
+  "^openhands-agent-server/openhands/agent_server/(skills|plugins)_(router|service)\\.py$",
+  "^(?!\\.agents/)(.+/)?SKILL\\.md$"
+ ],
+ "order_note": "Apply exclude first, then eval, then test, then test_support (anything else under tests/ or __tests__/). For remaining source files, evaluate all three harness families and keep a multi-label set; when one primary label is needed use prompt_file > tool > workflow. prompt_file wins because a .j2/prompts.py/descriptions.py/subagent .md change is by construction a model-facing text change even when it sits in a tool or agent directory; tool beats workflow because openhands-tools/{delegate,task,workflow} are agent-invokable ToolDefinitions (tool schema+executor) whose executors spawn sub-agents, so they are recorded as tool primary with workflow secondary. prompt_inline is an orthogonal flag (file_regex AND at least one diff_line_regex hit in the PR's +/- lines) and is added on top of the path label; it never removes a label. skill_paths is an orthogonal flag; skill paths are NON_HARNESS unless they also match a harness regex (invoke_skill.py stays TOOL, skill_knowledge_info.j2 stays PROMPT). Everything unmatched is NON_HARNESS.",
+ "order": [
+  "exclude",
+  "eval",
+  "test",
+  "test_support",
+  "prompt_file",
+  "tool",
+  "workflow",
+  "skill_paths"
+ ],
+ "test_level_hints": {
+  "unit": [
+   "^tests/(sdk|tools|agent_server|workspace|cross)/"
+  ],
+  "integration": [
+   "^tests/agent_server/(docker_runtime|stress)/"
+  ],
+  "e2e": []
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "repo": "crewAIInc/crewAI",
+ "exclude": [
+  "^docs/",
+  "^\\.github/",
+  "^scripts/",
+  "^lib/devtools/",
+  "(^|/)uv\\.lock$",
+  "(^|/)pyproject\\.toml$",
+  "(^|/)(\\.pre-commit-config\\.yaml|\\.editorconfig|\\.gitignore|\\.python-version|\\.env\\.test|LICENSE|py\\.typed)$",
+  "(^|/)(AGENTS|CLAUDE|GEMINI|CURSOR|DOCS_TRANSLATIONS|CHANGELOG|README)(\\.md)?$",
+  "^(?!.*/tests/).*\\.(md|mdx|rst)$",
+  "(^|/)\\.(cursor|claude)/",
+  "^lib/crewai-tools/tool\\.specs\\.json$",
+  "^lib/crewai-tools/src/crewai_tools/generate_tool_specs\\.py$",
+  "^lib/(cli/src/crewai_cli|crewai/src/crewai/cli)/templates/",
+  "^lib/crewai-tools/src/crewai_tools/tools/[^/]+/example[^/]*\\.py$",
+  "(^|/)examples?/"
+ ],
+ "test_support": [
+  "^lib/[^/]+/tests/(.*/)?cassettes/",
+  "^lib/[^/]+/tests/(.*/)?fixtures/",
+  "^lib/[^/]+/tests/.*\\.(ya?ml|json|pdf|png|jpe?g|wav|mp4|txt|csv|sh|md)$",
+  "^lib/[^/]+/tests/(.*/)?utils\\.py$"
+ ],
+ "test": [
+  "^conftest\\.py$",
+  "^lib/[^/]+/tests/.*\\.py$",
+  "(^|/)test_[^/]*\\.py$",
+  "(^|/)[^/]*_test\\.py$",
+  "(^|/)conftest\\.py$"
+ ],
+ "eval": [
+  "^lib/crewai/src/crewai/experimental/evaluation/",
+  "^lib/crewai/src/crewai/utilities/evaluators/",
+  "^lib/(cli/src/crewai_cli|crewai/src/crewai/cli)/(evaluate_crew|(experimental/)?eval_crew)\\.py$",
+  "(^|/)(benchmarks?|datasets?|evals?)/"
+ ],
+ "tool": [
+  "^lib/crewai/src/crewai/tools/",
+  "^lib/crewai/src/crewai/mcp/",
+  "^lib/crewai/src/crewai/agents/(tools_handler\\.py|cache/)",
+  "^lib/crewai/src/crewai/agents/agent_adapters/(.*/)?[^/]*tool_adapter\\.py$",
+  "^lib/crewai/src/crewai/utilities/tool_utils\\.py$",
+  "^lib/crewai-tools/src/crewai_tools/(tools|aws|adapters|security|utilities)/",
+  "^lib/crewai-tools/src/crewai_tools/__init__\\.py$"
+ ],
+ "workflow": [
+  "^lib/crewai/src/crewai/(crew|task|process|lite_agent)\\.py$",
+  "^lib/crewai/src/crewai/agent/",
+  "^lib/crewai/src/crewai/agents/(crew_agent_executor|step_executor|planner_observer|parser|constants)\\.py$",
+  "^lib/crewai/src/crewai/agents/agent_builder/(base_agent|base_agent_executor)\\.py$",
+  "^lib/crewai/src/crewai/agents/agent_adapters/(.*/)?(base_agent|langgraph|openai)_adapter\\.py$",
+  "^lib/crewai/src/crewai/crews/utils\\.py$",
+  "^lib/crewai/src/crewai/tasks/(conditional_task|llm_guardrail|hallucination_guardrail)\\.py$",
+  "^lib/crewai/src/crewai/utilities/(agent_utils|guardrail|guardrail_types|planning_handler|planning_types|reasoning_handler|step_execution_context)\\.py$",
+  "^lib/crewai/src/crewai/flow/(?!visualization/|templates/|skill\\.py$)",
+  "^lib/crewai/src/crewai/experimental/(agent_executor|conversational|conversational_mixin)\\.py$",
+  "^lib/crewai/src/crewai/hooks/",
+  "^lib/crewai/src/crewai/core/providers/human_input\\.py$",
+  "^lib/crewai/src/crewai/a2a/(wrapper|task_helpers|utils/delegation)\\.py$"
+ ],
+ "prompt_file": [
+  "^lib/crewai/src/crewai/translations/[^/]+\\.json$",
+  "^lib/crewai/src/crewai/utilities/prompts\\.py$",
+  "^lib/crewai/src/crewai/a2a/templates\\.py$",
+  "^lib/crewai/src/crewai/a2a/extensions/a2ui/prompt\\.py$"
+ ],
+ "prompt_inline": {
+  "file_regex": [
+   "^lib/crewai/src/crewai/(?!cli/|telemetry/|events/|llms/).*\\.py$",
+   "^lib/crewai-tools/src/crewai_tools/.*\\.py$"
+  ],
+  "diff_line_regex": [
+   "^[+-](?![+-])(?!\\s*[rfu]?(\"\"\"|'''))(?!\\s*#)(?!.*(missing the|pip install|uv add|raise |Error\\(|logger\\.|warn)).*(?<![\"'])[rf]?[\"'](You are|You're|You (MUST|must|should|will)|Your (task|goal|job|role)|IMPORTANT:|Thought:|Final Answer:|Action Input:|Observation:|Respond (only )?(with|in)|Do not include|Do NOT|Use the following format|Based on the)",
+   "^[+-](?![+-])(?!\\s*#).*\\b([A-Z_]*PROMPT[A-Z_]*|[A-Z_]*INSTRUCTIONS?|[a-z_]*_prompt|prompt|system_message|backstory|goal|expected_output)\\b\\s*(:[^=]*)?=\\s*(Template\\()?[rf]?[\"'(]",
+   "^[+-](?![+-]).*[\"']content[\"']\\s*:\\s*[rf]?[\"'][A-Z]"
+  ]
+ },
+ "skill_paths": [
+  "^lib/crewai/src/crewai/skills/",
+  "^lib/crewai/src/crewai/experimental/skills/",
+  "^lib/crewai/src/crewai/flow/(skill\\.py|templates/)",
+  "^lib/(cli/src/crewai_cli|crewai/src/crewai/cli)/(experimental/)?skills/",
+  "(^|/)SKILL\\.md$"
+ ],
+ "test_level_hints": {
+  "unit": [
+   "^lib/[^/]+/tests/(?!.*(integration|e2e|end_to_end)).*\\.py$"
+  ],
+  "integration": [
+   "^lib/[^/]+/tests/.*integration[^/]*\\.py$",
+   "^lib/crewai/tests/test_[^/]*(streaming_integration|human_feedback_integration|human_input_integration|flow_resumability)[^/]*\\.py$"
+  ],
+  "e2e": [
+   "^lib/[^/]+/tests/.*(e2e|end_to_end)[^/]*\\.py$"
+  ]
+ },
+ "order_note": "Evaluate in this order and stop at first hit: exclude > test_support > test > eval > skill_paths (recorded, counted NON_HARNESS) > prompt_file > tool > workflow > else NON_HARNESS. Skills before harness because crewai/flow/skill.py and flow/templates/ would otherwise fall into WORKFLOW via flow/. prompt_file before tool/workflow because a2a/templates.py and utilities/prompts.py are pure prompt text. tool before workflow so agent_tools/delegate_work_tool.py and ask_question_tool.py (BaseTool subclasses the LLM invokes) are TOOL even though they trigger delegation; the delegation control logic itself (crew.py, agent/core.py, a2a/wrapper.py) is WORKFLOW. prompt_inline is a secondary flag only: applied to files whose primary label is tool/workflow/NON_HARNESS when a +/- diff line matches; it never overrides the primary path label. Version-bump PRs (subject ^feat: bump versions to|^docs: update changelog and version for) must be dropped before classification because they touch lib/crewai-tools/src/crewai_tools/__init__.py (TOOL) with only a __version__ change.",
+ "order": [
+  "exclude",
+  "test_support",
+  "test",
+  "eval",
+  "skill_paths",
+  "prompt_file",
+  "tool",
+  "workflow"
+ ],
+ "tool_integration": [
+  "^lib/crewai-tools/src/crewai_tools/(tools|aws)/"
+ ]
+}

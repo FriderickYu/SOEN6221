@@ -1,0 +1,13 @@
+repo,final_harness_type,AMBIGUOUS,NA,NO,YES
+OpenHands/software-agent-sdk,RUNTIME_PROMPT_INSTRUCTION,0,0,2,4
+OpenHands/software-agent-sdk,TOOL,0,0,0,12
+OpenHands/software-agent-sdk,WORKFLOW_ORCHESTRATION,0,0,0,8
+crewAIInc/crewAI,RUNTIME_PROMPT_INSTRUCTION,0,0,2,1
+crewAIInc/crewAI,TOOL,0,0,1,8
+crewAIInc/crewAI,WORKFLOW_ORCHESTRATION,0,1,2,8
+langchain-ai/deepagents,RUNTIME_PROMPT_INSTRUCTION,1,0,4,9
+langchain-ai/deepagents,TOOL,0,0,0,10
+langchain-ai/deepagents,WORKFLOW_ORCHESTRATION,0,0,0,6
+openai/openai-agents-python,RUNTIME_PROMPT_INSTRUCTION,0,0,1,4
+openai/openai-agents-python,TOOL,0,0,0,14
+openai/openai-agents-python,WORKFLOW_ORCHESTRATION,0,0,0,8

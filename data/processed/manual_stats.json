@@ -1,0 +1,110 @@
+{
+ "tests": {
+  "chi2_types_validated": {
+   "chi2": 17.598310523155245,
+   "p": 0.00015086045891095964,
+   "dof": 2,
+   "table": {
+    "false": {
+     "RUNTIME_PROMPT_INSTRUCTION": 10,
+     "TOOL": 1,
+     "WORKFLOW_ORCHESTRATION": 3
+    },
+    "true": {
+     "RUNTIME_PROMPT_INSTRUCTION": 18,
+     "TOOL": 44,
+     "WORKFLOW_ORCHESTRATION": 30
+    }
+   }
+  },
+  "fisher_TOOL_vs_RUNTIME_PROMPT_INSTRUCTION": {
+   "odds_ratio": 0.04090909090909091,
+   "p": 0.0001719866748810905
+  },
+  "fisher_WORKFLOW_ORCHESTRATION_vs_RUNTIME_PROMPT_INSTRUCTION": {
+   "odds_ratio": 0.18,
+   "p": 0.01438992814325579
+  },
+  "fisher_TOOL_vs_WORKFLOW_ORCHESTRATION": {
+   "odds_ratio": 0.22727272727272727,
+   "p": 0.3052631578947368
+  },
+  "cosmetic_flag_vs_manual_nonqualifying": {
+   "flagged": 3,
+   "flagged_and_nonqualifying": 3,
+   "nonqualifying_total": 34,
+   "precision": 1.0,
+   "recall": 0.08823529411764706
+  },
+  "detection_precision_by_repo": {
+   "OpenHands/software-agent-sdk": 0.65,
+   "crewAIInc/crewAI": 0.575,
+   "langchain-ai/deepagents": 0.732,
+   "openai/openai-agents-python": 0.794
+  },
+  "tool_subtype_validated": {
+   "CORE": "43/44",
+   "INTEGRATION": "1/1"
+  },
+  "heuristic_vs_manual": {
+   "tp": 64,
+   "fp": 8,
+   "fn": 28,
+   "tn": 4,
+   "precision": 0.8888888888888888,
+   "recall": 0.6956521739130435,
+   "accuracy": 0.6538461538461539
+  }
+ },
+ "distributions": {
+  "test_change_nature": {
+   "NEW_TEST": 83,
+   "NA": 10,
+   "EXTENDED_TEST": 8,
+   "MECHANICAL": 2,
+   "REMOVED_TEST": 2
+  },
+  "test_level_of_corresponding": {
+   "UNIT": 73,
+   "INTEGRATION": 19
+  },
+  "snapshot_only": {
+   "NO": 104,
+   "YES": 2
+  },
+  "confidence_of_yes_no": {
+   "HIGH": 92,
+   "MEDIUM": 12
+  },
+  "effort_per_pr": {
+   "EASY": 44,
+   "MEDIUM": 40,
+   "HARD": 16
+  },
+  "ambiguity_reasons": {
+   "LARGE_PR": 15,
+   "OTHER": 13,
+   "PROMPT_SEMANTICS": 10,
+   "MULTI_COMPONENT": 6,
+   "INDIRECT_TEST": 1
+  },
+  "nonqualifying_by_type": {
+   "RUNTIME_PROMPT_INSTRUCTION": 15,
+   "TOOL": 13,
+   "WORKFLOW_ORCHESTRATION": 21
+  },
+  "recall_check": {
+   "n": 32,
+   "missed_harness_yes": 1,
+   "by_repo": {
+    "OpenHands/software-agent-sdk": 0,
+    "crewAIInc/crewAI": 1,
+    "langchain-ai/deepagents": 0,
+    "openai/openai-agents-python": 0
+   },
+   "missed_types": {
+    "TOOL": 1
+   }
+  }
+ }
+}
