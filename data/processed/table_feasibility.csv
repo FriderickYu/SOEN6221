@@ -1,5 +1,0 @@
-repo,main_line_commits,with_pr_number,pr_from_subject,pr_recovered_via_api,pr_verified_merged,qualifying_harness_prs,events,events_TOOL,events_WORKFLOW_ORCHESTRATION,events_RUNTIME_PROMPT_INSTRUCTION,candidate_cochange_events,candidate_rate_events,nonharness_src_prs,nonharness_test_rate,prompt_events_inline_only,eval_artifact_prs,eval_artifact_harness_prs,snapshot_change_harness_prs,bot_authored_qualifying_prs,tool_integration_events,cosmetic_only_events_auto,harness_prs_per_month
-OpenHands/software-agent-sdk,1132,1132,1124,8,1131,320,404,104,229,71,374,0.926,380,0.911,46,82,6,8,0,0,8,53.3
-langchain-ai/deepagents,2792,2791,2791,0,2791,521,713,216,369,128,644,0.903,938,0.901,87,195,22,59,17,0,25,86.8
-openai/openai-agents-python,1151,1021,1021,0,1021,337,376,155,215,6,357,0.949,368,0.946,4,1,1,0,0,0,8,56.2
-crewAIInc/crewAI,757,757,521,236,757,239,296,69,187,40,251,0.848,174,0.793,32,11,5,3,0,27,8,39.8
