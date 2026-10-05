@@ -13,7 +13,7 @@ pilot_study/
 │   ├── processed/            file/PR/event classifications, samples, statistics tables
 │   └── pilot_dataset.csv     Output 3: one row per sampled harness change event, all brief §23 fields
 ├── annotation/
-│   ├── ANNOTATION_GUIDE.md   step-by-step labelling guide, every column explained (中文: ANNOTATION_GUIDE_zh.md)
+│   ├── ANNOTATION_GUIDE.md   step-by-step labelling guide, every column explained
 │   ├── CODEBOOK.md           labelling rules, short form (v1.2)
 │   ├── packets/, recall/     one review packet per sampled PR (diffs + context)
 │   ├── agent_labels/         LLM first-pass labels (JSONL)
@@ -27,7 +27,7 @@ Requirements: Python 3.10+ with `pandas matplotlib requests scipy statsmodels sc
 
 ```bash
 cd pilot_study/scripts
-export PILOT_REPOS_DIR=~/pilot_repos          # where the clones go (≈1.6 GB)
+export PILOT_REPOS_DIR=~/pilot_repos          
 python 01_mine_history.py --clone             # clone + mine first-parent history in the window
 python 03_classify.py                         # rule-based file roles, inline-prompt detection, events
 python 04_sample.py                           # stratified sample (seed 6221) + recall-check sample
