@@ -53,3 +53,10 @@ Example, `config/rules/OpenHands_software-agent-sdk.json`:
    Without clear rules, agreement on the harness type will drop.
 2. **Volume.** The 129 PRs are only candidates. At the pilot's ~68% qualifying rate, about 85 would remain, mostly in OpenHands and DeepAgents. OpenAI Agents and crewAI would likely have too few for a separate analysis.
 3. **What counts as a corresponding test.** Most skill tests check that a loader parses a fixture skill. They test the mechanism, not whether a skill makes the agent behave correctly.
+
+
+## Proposed Scope for the Skill Category
+A reasonable way to include Skill as a fourth harness category is to focus mainly on the actual skill content consumed by the runtime agent, such as instructions defined in SKILL.md.
+Skill-related implementation code, such as loaders, routers, middleware, invocation logic, or prompt templates, can overlap with the existing Tool, Workflow, and Prompt categories. In these cases, it may be clearer to classify the change based on its main functional role rather than treating every skill-related file as a Skill change.
+Developer-facing coding-agent skills, examples, and test fixtures can remain outside the main scope.
+If only a small number of Skill-content changes are found, they can still be reported separately without making strong statistical comparisons with the other harness categories.
