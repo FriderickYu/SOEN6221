@@ -30,28 +30,30 @@ Fixtures/snapshots require a traceable consuming test and assertion. Test deleti
 
 | Set | Selection and purpose |
 |---|---|
-| Group A: development | Use old pilot cases only. Review 24 PRs initially, then new batches of 12; typically 48, maximum 60. |
-| Formal sample S: 240 PRs | Per repository: 48 detector-positive and 12 negative. Positive strata are mutually exclusive: any Prompt; otherwise Tool; otherwise Workflow. Initially allocate 16 per positive stratum. Take all cases in sparse strata and reallocate unused places. |
-| Validation B: 80 PRs from S | Per repository: 12 positive and 8 negative. Randomly select across types and oversample predicted NO/AMBIGUOUS or disputed cases. Record selection probabilities. |
+| Group A: development | Use the pilot cases. Review the same initial 24 PRs repeatedly, refining the detector, codebook, and LLM instructions until two consecutive rounds require no further changes.|
+| Formal sample S: Use 240 PRs as an initial review-workload target, approximately 60 per repository (48 detector-positive and 12 detector-negative). The formal sampling unit is the candidate harness-change event. Use stratified random sampling by repository × detected harness type (Tool, Workflow, Runtime Prompt), initially targeting approximately 16 events per type per repository where available. Oversample less common types and record sampling proportions. A PR may contribute multiple events across types. Final event counts depend on available candidates and annotation capacity. Detector-negative PRs are reviewed separately to evaluate missed changes. |
+| Validation B: Target 80 PRs, approximately 20 per repository, with an initial allocation of 12 detector-positive and 8 detector-negative PRs per repository. Final size and allocation depend on available cases and human review capacity. Use stratified random sampling across repositories, detected harness types, and LLM-predicted outcomes. Oversample less common types and predicted NO/AMBIGUOUS outcomes where available. Group B must not overlap Group A and is not required to be entirely contained in S. Record selection proportions. |
 
 Execute in this order:
 
 1. Label the complete development pool with the LLM; randomly select cases for independent human checks.
-2. Revise rules and relabel the pool when needed. Freeze after two new 12-PR rounds require no rule revisions and each has at most one substantive qualification, type, or correspondence error.
+2. Revise the detector, codebook, and LLM instructions and relabel the same pilot cases when needed. Freeze after two consecutive review rounds require no further changes. Record agreement results after each round.
 3. Exclude previously inspected pilot cases from S. Freeze the detector, codebook, model settings, sampling procedure, and analysis plan.
-4. Annotate all S with the LLM, including negative PRs. Select B after predictions are locked.
+4. Annotate all selected candidate harness-change events in S with the LLM using the frozen rules. Select B for independent validation, including detector-negative PRs to identify missed events.
 5. Complete independent validation, adjudication, and analysis. Do not use B to tune the method.
 
 ## 4. Validation and analysis
 
 Two researchers independently review the **same 80 PRs**, blinded to predictions and each other's labels. Check all three types. Save labels and calculate agreement before discussion. A third researcher reviews unresolved cases. Preserve original labels and adjudication evidence.
 
-Evaluate the detector with weighted PR-level precision/recall from human labels in positive and negative strata. The missed-change proportion among negative PRs is not 1 minus recall. Evaluate LLM qualification, type, correspondence, and test operation separately. Report agreement, Cohen's kappa, confusion matrices, class-specific precision/recall, and uncertainty. Undefined kappa is NA.
+Calculate percentage agreement and Cohen's kappa for Researcher 1 versus Researcher 2, LLM versus Researcher 1, and LLM versus Researcher 2, separately for behavioral qualification, harness type, and test correspondence.
 
-Use inverse selection weights, including audit-selection probabilities for B. Events inherit PR weights. Report 95% confidence intervals accounting for sampling and PR clustering. Separate LLM and human-reference estimates.
+Evaluate detector errors through independent human review of detector-positive and detector-negative PRs, including missed harness changes and incorrect type assignments. Report detector errors separately from LLM annotation errors. The missed-change proportion among negative PRs is not 1 minus recall. Evaluate LLM qualification, type, correspondence, and test operation separately. Report agreement, Cohen's kappa, confusion matrices, class-specific precision/recall, and uncertainty. Undefined kappa is NA. 
+
+Use event-level sampling weights based on repository × detected harness type. For each stratum, divide the total number of candidate events by the number of sampled events. Account for events within the same PR when calculating confidence intervals. Report 95% confidence intervals accounting for sampling and PR clustering. Separate LLM and human-reference estimates.
 
 - **RQ1:** Calculate YES / determinate qualifying events. Recalculate with ambiguous correspondence treated as all NO and all YES; also examine qualification uncertainty.
-- **RQ2:** Compare weighted rates by type and repository. Use type + repository logistic regression only when counts and convergence support it. Report percentage-point differences.
+- **RQ2:** Compare weighted rates by type and repository. Use weighted logistic regression with test correspondence (YES/NO) as the outcome, harness type as the main predictor, and repository as a categorical covariate. Report 95% confidence intervals and percentage-point differences.
 - **RQ3:** Report event-level ADD/MODIFY/DELETE proportions. Multiple operations may sum above 100%.
 
 **H1:** Prompt correspondence is lower than Tool and Workflow correspondence. **H2:** Among events with added/modified checks, Prompt more often has representation-only checks. These expectations come from the pilot. Use two-sided tests with Holm adjustment for the three contrasts. Repeat key estimates using complete correspondence, test-code-only evidence, and exclusion of deletion-only maintenance.
@@ -67,7 +69,7 @@ Limit claims to detector-positive PRs; audit negatives for omissions. Maintenanc
 | `05_build_packets.py` | Recover truncated evidence; remove prediction hints from blind packets; add subchange-to-test links. |
 | `07_analyze_manual.py`, `08_agreement.py` | Implement weighted analysis, PR clustering, uncertainty scenarios, independent agreement, and separate adjudication records. |
 
-Save formal outputs under `formal_study/`. Check that development and S do not overlap, B is a subset of S, selection is reproducible, and every YES has an assertion link.
+Save formal outputs under `formal_study/`. Check that development and S do not overlap, Group A and Group B do not overlap, all events from the same PR stay together for validation, selection is reproducible, and every YES has an assertion link.
 
 ## 6. Task allocation: five people
 
