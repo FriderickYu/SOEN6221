@@ -1,0 +1,27 @@
+{
+  "study": "SOEN 6221 Anchor collection: harness changes and same-PR automated-test changes",
+  "window": {"start_utc": "2026-04-01T00:00:00Z", "end_utc_exclusive": "2026-10-01T00:00:00Z"},
+  "repositories": [
+    {"full_name": "crewAIInc/crewAI", "short_name": "CrewAI", "expected_default_branch": "main"},
+    {"full_name": "langchain-ai/deepagents", "short_name": "DeepAgents", "expected_default_branch": "main"},
+    {"full_name": "OpenHands/software-agent-sdk", "short_name": "OpenHands SDK", "expected_default_branch": "main"},
+    {"full_name": "QwenLM/qwen-code", "short_name": "Qwen Code", "expected_default_branch": "main"}
+  ],
+  "github": {
+    "api_base": "https://api.github.com",
+    "api_version": "2022-11-28",
+    "user_agent": "soen6221-anchor-collector",
+    "token_env_var": "GITHUB_TOKEN",
+    "token_file_candidates": ["../github-apiKey.txt", "~/.github_token"],
+    "search_segment_max_results": 900,
+    "search_min_interval_seconds": 2.2,
+    "core_rate_reserve": 25,
+    "max_attempts": 6,
+    "backoff_cap_seconds": 120,
+    "fetch_workers": 4,
+    "files_page_size": 100,
+    "files_api_cap": 3000
+  },
+  "git": {"repos_dir": "repos", "fetch_pull_heads": true},
+  "detector": {"version": "anchor-detector-1.0", "rules_dir": "config/rules"}
+}

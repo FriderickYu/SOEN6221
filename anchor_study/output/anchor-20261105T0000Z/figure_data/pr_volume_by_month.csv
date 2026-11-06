@@ -1,0 +1,25 @@
+repository,month,in_scope_merged_prs,enumeration_complete
+CrewAI,2026-04,194,YES
+CrewAI,2026-05,100,YES
+CrewAI,2026-06,154,YES
+CrewAI,2026-07,89,YES
+CrewAI,2026-08,106,YES
+CrewAI,2026-09,113,YES
+DeepAgents,2026-04,370,YES
+DeepAgents,2026-05,389,YES
+DeepAgents,2026-06,506,YES
+DeepAgents,2026-07,590,YES
+DeepAgents,2026-08,479,YES
+DeepAgents,2026-09,441,YES
+OpenHands SDK,2026-04,183,YES
+OpenHands SDK,2026-05,224,YES
+OpenHands SDK,2026-06,233,YES
+OpenHands SDK,2026-07,150,YES
+OpenHands SDK,2026-08,124,YES
+OpenHands SDK,2026-09,217,YES
+Qwen Code,2026-04,333,YES
+Qwen Code,2026-05,354,YES
+Qwen Code,2026-06,754,YES
+Qwen Code,2026-07,1297,YES
+Qwen Code,2026-08,1059,YES
+Qwen Code,2026-09,1171,YES
