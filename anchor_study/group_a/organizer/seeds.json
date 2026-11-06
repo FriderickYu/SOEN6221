@@ -1,0 +1,19 @@
+{
+ "master_seed": 6221,
+ "derivation": "int(sha256(f'{master_seed}|{pool_label}').hexdigest()[:16], 16)",
+ "pool_seeds": {
+  "detected|crewAIInc/crewAI|small": 15850643042567548156,
+  "detected|crewAIInc/crewAI|large": 815581862382254907,
+  "undetected|crewAIInc/crewAI": 4002164007629896208,
+  "detected|langchain-ai/deepagents|small": 1808534805447980599,
+  "detected|langchain-ai/deepagents|large": 6281149285838366722,
+  "undetected|langchain-ai/deepagents": 13203591974249539560,
+  "detected|OpenHands/software-agent-sdk|small": 11631894534074452868,
+  "detected|OpenHands/software-agent-sdk|large": 2175107780961954526,
+  "undetected|OpenHands/software-agent-sdk": 10147556012551223196,
+  "detected|QwenLM/qwen-code|small": 5534378348010197336,
+  "detected|QwenLM/qwen-code|large": 4471254771190465312,
+  "undetected|QwenLM/qwen-code": 2983828426683411581,
+  "review_ids": 5302457298157869749
+ }
+}

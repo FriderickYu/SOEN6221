@@ -1,0 +1,41 @@
+review_item_id,repository,pull_request_number,pr_url,screen_status,candidate_types,selection_reason
+A001,langchain-ai/deepagents,2429,https://github.com/langchain-ai/deepagents/pull/2429,HAS_CANDIDATE,RUNTIME_PROMPT,Covers runtime prompt candidates; no test code file changed
+A002,OpenHands/software-agent-sdk,3466,https://github.com/OpenHands/software-agent-sdk/pull/3466,HAS_CANDIDATE,TOOL,Covers tool candidates; no test code file changed
+A003,QwenLM/qwen-code,4923,https://github.com/QwenLM/qwen-code/pull/4923,HAS_CANDIDATE,TOOL;RUNTIME_PROMPT,Covers runtime prompt candidates; no test code file changed
+A004,crewAIInc/crewAI,7284,https://github.com/crewAIInc/crewAI/pull/7284,NO_CANDIDATE,,Undetected PR with runtime code changes
+A005,QwenLM/qwen-code,6769,https://github.com/QwenLM/qwen-code/pull/6769,NO_CANDIDATE,,Undetected PR with runtime code changes
+A006,QwenLM/qwen-code,5433,https://github.com/QwenLM/qwen-code/pull/5433,HAS_CANDIDATE,RUNTIME_PROMPT,Detected PR; snapshot-like test clue present
+A007,langchain-ai/deepagents,6626,https://github.com/langchain-ai/deepagents/pull/6626,HAS_CANDIDATE,TOOL,Covers tool candidates; test code files also changed
+A008,OpenHands/software-agent-sdk,4611,https://github.com/OpenHands/software-agent-sdk/pull/4611,NO_CANDIDATE,,Undetected PR with runtime code changes
+A009,QwenLM/qwen-code,9987,https://github.com/QwenLM/qwen-code/pull/9987,HAS_CANDIDATE,TOOL;WORKFLOW;RUNTIME_PROMPT,Covers runtime prompt candidates; test code files also changed
+A010,crewAIInc/crewAI,6954,https://github.com/crewAIInc/crewAI/pull/6954,NO_CANDIDATE,,Undetected PR with runtime code changes
+A011,OpenHands/software-agent-sdk,3582,https://github.com/OpenHands/software-agent-sdk/pull/3582,HAS_CANDIDATE,TOOL;RUNTIME_PROMPT,Detected PR; several candidate types in one PR
+A012,crewAIInc/crewAI,6850,https://github.com/crewAIInc/crewAI/pull/6850,HAS_CANDIDATE,WORKFLOW;RUNTIME_PROMPT,Detected PR; several candidate types in one PR
+A013,crewAIInc/crewAI,5530,https://github.com/crewAIInc/crewAI/pull/5530,HAS_CANDIDATE,TOOL;RUNTIME_PROMPT,Covers runtime prompt candidates; no test code file changed
+A014,crewAIInc/crewAI,5591,https://github.com/crewAIInc/crewAI/pull/5591,HAS_CANDIDATE,TOOL;RUNTIME_PROMPT,Covers tool candidates; no test code file changed
+A015,OpenHands/software-agent-sdk,3703,https://github.com/OpenHands/software-agent-sdk/pull/3703,HAS_CANDIDATE,TOOL;WORKFLOW;RUNTIME_PROMPT,Covers tool candidates; test code files also changed
+A016,crewAIInc/crewAI,6690,https://github.com/crewAIInc/crewAI/pull/6690,HAS_CANDIDATE,TOOL;RUNTIME_PROMPT,Covers runtime prompt candidates; test code files also changed
+A017,QwenLM/qwen-code,6815,https://github.com/QwenLM/qwen-code/pull/6815,NO_CANDIDATE,,Undetected PR with runtime code changes
+A018,OpenHands/software-agent-sdk,3342,https://github.com/OpenHands/software-agent-sdk/pull/3342,HAS_CANDIDATE,RUNTIME_PROMPT,Covers runtime prompt candidates; no test code file changed
+A019,QwenLM/qwen-code,2895,https://github.com/QwenLM/qwen-code/pull/2895,HAS_CANDIDATE,WORKFLOW,Covers workflow candidates; no test code file changed
+A020,langchain-ai/deepagents,6679,https://github.com/langchain-ai/deepagents/pull/6679,NO_CANDIDATE,,Undetected PR with runtime code changes
+A021,langchain-ai/deepagents,2806,https://github.com/langchain-ai/deepagents/pull/2806,HAS_CANDIDATE,TOOL,Detected PR; snapshot-like test clue present
+A022,QwenLM/qwen-code,7989,https://github.com/QwenLM/qwen-code/pull/7989,HAS_CANDIDATE,TOOL,Covers tool candidates; no test code file changed
+A023,QwenLM/qwen-code,7833,https://github.com/QwenLM/qwen-code/pull/7833,HAS_CANDIDATE,TOOL,Covers tool candidates; test code files also changed
+A024,langchain-ai/deepagents,4808,https://github.com/langchain-ai/deepagents/pull/4808,NO_CANDIDATE,,Undetected PR with runtime code changes
+A025,crewAIInc/crewAI,5897,https://github.com/crewAIInc/crewAI/pull/5897,HAS_CANDIDATE,WORKFLOW,Detected PR; snapshot-like test clue present
+A026,OpenHands/software-agent-sdk,2631,https://github.com/OpenHands/software-agent-sdk/pull/2631,NO_CANDIDATE,,Undetected PR with runtime code changes
+A027,langchain-ai/deepagents,2490,https://github.com/langchain-ai/deepagents/pull/2490,HAS_CANDIDATE,TOOL;WORKFLOW;RUNTIME_PROMPT,Covers runtime prompt candidates; test code files also changed
+A028,crewAIInc/crewAI,5552,https://github.com/crewAIInc/crewAI/pull/5552,NO_CANDIDATE,,Undetected PR with runtime code changes
+A029,OpenHands/software-agent-sdk,3821,https://github.com/OpenHands/software-agent-sdk/pull/3821,HAS_CANDIDATE,WORKFLOW,Covers workflow candidates; no test code file changed
+A030,QwenLM/qwen-code,7248,https://github.com/QwenLM/qwen-code/pull/7248,HAS_CANDIDATE,TOOL;WORKFLOW,Detected PR; several candidate types in one PR
+A031,langchain-ai/deepagents,6674,https://github.com/langchain-ai/deepagents/pull/6674,HAS_CANDIDATE,WORKFLOW;RUNTIME_PROMPT,Covers workflow candidates; no test code file changed
+A032,crewAIInc/crewAI,7029,https://github.com/crewAIInc/crewAI/pull/7029,HAS_CANDIDATE,TOOL,Covers tool candidates; test code files also changed
+A033,OpenHands/software-agent-sdk,2894,https://github.com/OpenHands/software-agent-sdk/pull/2894,NO_CANDIDATE,,Undetected PR with runtime code changes
+A034,QwenLM/qwen-code,7871,https://github.com/QwenLM/qwen-code/pull/7871,NO_CANDIDATE,,Undetected PR with runtime code changes
+A035,OpenHands/software-agent-sdk,4018,https://github.com/OpenHands/software-agent-sdk/pull/4018,HAS_CANDIDATE,WORKFLOW;RUNTIME_PROMPT,Covers runtime prompt candidates; test code files also changed
+A036,crewAIInc/crewAI,5503,https://github.com/crewAIInc/crewAI/pull/5503,HAS_CANDIDATE,WORKFLOW,Covers workflow candidates; no test code file changed
+A037,langchain-ai/deepagents,6366,https://github.com/langchain-ai/deepagents/pull/6366,HAS_CANDIDATE,TOOL;WORKFLOW,Detected PR; several candidate types in one PR
+A038,langchain-ai/deepagents,3036,https://github.com/langchain-ai/deepagents/pull/3036,HAS_CANDIDATE,TOOL,Covers tool candidates; no test code file changed
+A039,OpenHands/software-agent-sdk,3535,https://github.com/OpenHands/software-agent-sdk/pull/3535,HAS_CANDIDATE,WORKFLOW;RUNTIME_PROMPT,Detected PR; snapshot-like test clue present
+A040,langchain-ai/deepagents,2672,https://github.com/langchain-ai/deepagents/pull/2672,NO_CANDIDATE,,Undetected PR with runtime code changes
