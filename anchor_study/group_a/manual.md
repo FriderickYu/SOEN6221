@@ -4,6 +4,19 @@ Group A has **40 pull requests (PRs), 10 from each repository**. Reviewer A and 
 
 Before the first round, the organizer gives both reviewers the same draft Codebook. Use it to make the decisions described below.
 
+**!!!** **PLEASE READ THIS CAREFULLY AND BEFORE STARTING YOUR WORK**
+
+* **If `behavior_changed` is No, please leave `reviewed_harness_type` empty, `test_correspondence` to `NA`, `test_added`, `test_modified`, `test_removed` empty, `test_evidence` empty.**
+
+* **If you are quiet certain, one row contains multiple harness type, this is completely fine. Just select one.**
+* **I fully understand that, this work may be a little bit challenge. Especially you need to examine source code. You can use AI Agents to assist you to complete this work. Nevertheless, don't only use AI tools to directly complete this work without any interventions.**
+  * **Here is a good suggestion. If you want to use AI Agent to assist. First, let AI Agent read all materials, including the proposal, `anchor_study/`, specifically `group_a/`, `CODEBOOK.md`, `manual.md`.**
+  * **After AI Agents complete its material reading. You can proceed the annotation process. Checking the PR source code first please, if you don not exactly know what is going on, which is alright. In this step, you can ask AI Agents towards one specific row each time, after the AI Agent gives you answer, you need to check it on PR source code based on the evidence.**
+  * **Modifying in tool module, doesn't mean it belongs to tool harness type.**
+  * **In conclusion, AI agents should serve as assistants rather than decision-makers or operators.**
+
+
+
 ## 1. Open your review sheet
 
 | File | Who uses it | Purpose |
