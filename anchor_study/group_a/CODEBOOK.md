@@ -4,9 +4,9 @@ For file navigation and submission, see the [Group A review manual](manual.md).
 
 ## 1. Review unit and evidence
 
-A harness event is **one repository, one PR, and one reviewed harness type**. A PR can have up to three confirmed events. Combine multiple behavioral changes of the same type into one event and list the individual changes in the evidence or reason. Record different types separately when the diff supports distinct runtime effects.
+A harness event is **one repository, one PR, and one reviewed harness type**. A PR can have up to three confirmed events. Combine multiple behavioral changes of the same type into one event and list the individual changes in the evidence or reason. Record one row per PR and select at most one harness type. If several behavior changes fall under the selected type, describe them together in the **evidence or reason**.
 
-Start with your assigned [Reviewer A sheet](group_a_reviewer_a.csv) or [Reviewer B sheet](group_a_reviewer_b.csv). Keep `review_item_id`, `repository`, `pull_request_number`, `pr_url`, and `packet_path` as supplied. For several confirmed types, copy the PR row in your working sheet, keep the same review ID, and complete one row per type. For a PR with no confirmed event, retain its row and record the behavioral decision and reason.
+Start with your assigned [Reviewer A sheet](group_a_reviewer_a.csv) or [Reviewer B sheet](group_a_reviewer_b.csv). Keep `review_item_id`, `repository`, `pull_request_number`, `pr_url`, and `packet_path` as supplied. Keep the original row for each PR. For a PR with no confirmed behavior change, record the behavioral decision and reason in that row.
 
 Read the full PR diff, including source, tests, and relevant supporting files. Use the PR description or linked context to understand intent, then locate evidence in the diff and the code it affects. Detector hits are leads for the organizer. Reviewers submit their own decisions before comparing with the other reviewer, detector, or LLM.
 
@@ -34,7 +34,7 @@ Use `reviewed_harness_type` when the evidence supports a type. Classify the chan
 | `WORKFLOW` | A change to task execution, such as routing, ordering, approvals, retry decisions, stopping, or handoffs between agents or execution stages. | Requiring approval before continuing a task is a workflow change. A retry confined to the implementation of one tool is normally a tool change. |
 | `RUNTIME_PROMPT` | A change to operative instructions delivered to the model, including system or planner instructions, model-visible tool descriptions, and how such instructions are selected, assembled, or injected. | Changing a model-visible tool description qualifies. Editing similar text used only in documentation or logs falls outside this type. |
 
-When one edit appears to fit two types, name the actual runtime effect. Record two events only if you can describe a distinct effect for each. For example, a tool's input validation and an updated instruction explaining when the model should use it support separate events.
+If more than one harness type qualifies, select the type that best captures the PR's main behavior change. Base the choice on the runtime effect shown in the diff.
 
 Leave the type blank when `behavior_changed` is `NO` or `AMBIGUOUS`. If an in-scope change is clear but its type is still uncertain, retain `behavior_changed = YES`, leave the type blank, and explain the competing interpretations in `reason` for adjudication.
 
@@ -52,7 +52,7 @@ An automated test is an executable check with a defined expectation, such as an 
 Apply these rules to common cases:
 
 - **Several behaviors of one type.** One corresponding test is enough for event-level `YES`. In `reason`, state which changed behaviors have evidence and which remain uncovered or unresolved. Record partial correspondence in the reason while keeping the primary label `YES`.
-- **Several types in the same PR.** Judge correspondence for each type. A single changed test can support two events if the evidence shows how it checks each distinct behavior.
+- **Several types in the same PR.** Assess test correspondence and test operations only for the selected harness type.
 - **Snapshots and fixtures.** Find the executable test that reads the changed artifact and identify its expectation. An updated snapshot of the changed model input can qualify. A presence-only check can support an event about whether the instruction is injected. It does not establish that revised wording is checked.
 - **Test support, CI, and evaluations.** A file move, import rename, CI schedule change, or evaluation score by itself supplies no corresponding check. A changed test helper or expected output can qualify when an executable test uses it to check the changed behavior.
 - **Test deletion.** Record the removed check and the matching removed behavior. A deletion for general cleanup, or one that drops a check for behavior the PR retains, does not establish correspondence.
@@ -101,6 +101,6 @@ Both PRs above are demonstration cases. The following short examples illustrate 
 
 ## 7. Check and submit
 
-1. Check that every assigned review ID has a recorded decision. For a PR with multiple confirmed types, keep one row per type under the same ID.
+1. Check that every assigned review ID appears exactly once and has a recorded decision.
 2. Check that each `YES` has the supporting evidence, each ambiguity names what could not be established, and each correspondence `YES` has at least one test operation marked `YES`.
 3. Submit your own completed sheet to the organizer. The organizer preserves both independent submissions before discussion and records any changes to the codebook for the next round.
