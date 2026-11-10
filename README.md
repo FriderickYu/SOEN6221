@@ -3,7 +3,7 @@
 ## Team List
 
 * Ezzati, Khadijeh
-* **Forgetta, Anthony - Leader**
+* ***Forgetta, Anthony - Leader***
 * Hussain, Maryam
 * Nikravesh, Nazgol
 * Yu, Tianqi
