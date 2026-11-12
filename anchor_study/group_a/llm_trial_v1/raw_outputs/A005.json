@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A005",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "routes/session.ts workspace transcript route + session-transcript-reader.ts selectPageUuids(): unbounded pages → 4 MiB/32 MiB/64 KiB byte caps and 413 transcript_page_too_large",
+  "test_evidence": "",
+  "reason": "The change bounds a read-only daemon REST route serving persisted transcripts to the Web Shell viewer; its output reaches people, not the model, and no agent-callable tool, execution flow, or operative instruction changes.",
+  "notes": "Daemon/API resource limits for a UI-facing transcript viewer; tests were added (multi-workspace-sessions.test.ts, session-transcript-reader.test.ts) but concern out-of-scope behavior."
+}

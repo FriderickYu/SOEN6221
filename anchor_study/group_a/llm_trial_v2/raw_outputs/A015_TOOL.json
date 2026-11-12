@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3703|TOOL",
+  "review_item_id": "A015",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "WORKFLOW",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "Inspected tools/task/manager.py _create_task/_get_conversation/_run_task, local_conversation.py run()/arun(), subagent/schema.py: budget stop, sub-agent budget inheritance and sub-agent error return; task tool arguments unchanged",
+  "test_evidence": "",
+  "reason": "All changes concern run stopping and sub-agent handoff/result return, which the Subagents rule assigns to WORKFLOW; no delegation-tool argument or other tool contract changed.",
+  "notes": "Competing reading: the task tool's returned Task now reports error instead of empty completed on ERROR sub-runs; classified as WORKFLOW per 'how a subagent's result returns to the parent'."
+}

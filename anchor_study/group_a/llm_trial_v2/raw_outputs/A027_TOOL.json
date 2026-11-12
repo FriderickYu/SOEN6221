@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR2490|TOOL",
+  "review_item_id": "A027",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "WORKFLOW;RUNTIME_PROMPT",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "filesystem.py tool factories (_create_*_tool) unchanged; changes are in wrap_tool_call eviction path, HumanMessage eviction, summarization history prefix, and system prompt template",
+  "test_evidence": "",
+  "reason": "artifacts_root only relocates middleware-level offload paths (WORKFLOW) and the Large Tool Results prompt text (RUNTIME_PROMPT); no tool's arguments, execution, or own return value changes.",
+  "notes": "compact_conversation reuses the summarization _history_path_prefix, so with a custom artifacts_root it writes history elsewhere; treated as part of the WORKFLOW prefix change rather than a separate TOOL change."
+}

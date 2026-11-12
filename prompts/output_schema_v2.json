@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness-change annotation record, one candidate event (v2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "review_item_id",
+    "candidate_harness_type",
+    "behavior_changed",
+    "reviewed_harness_type",
+    "other_harness_types",
+    "test_correspondence",
+    "test_added",
+    "test_modified",
+    "test_removed",
+    "code_evidence",
+    "test_evidence",
+    "reason",
+    "notes"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "review_item_id": {
+      "type": "string"
+    },
+    "candidate_harness_type": {
+      "enum": [
+        "TOOL",
+        "WORKFLOW",
+        "RUNTIME_PROMPT"
+      ]
+    },
+    "behavior_changed": {
+      "enum": [
+        "YES",
+        "NO",
+        "AMBIGUOUS"
+      ]
+    },
+    "reviewed_harness_type": {
+      "enum": [
+        "TOOL",
+        "WORKFLOW",
+        "RUNTIME_PROMPT",
+        ""
+      ]
+    },
+    "other_harness_types": {
+      "type": "string",
+      "pattern": "^((TOOL|WORKFLOW|RUNTIME_PROMPT)(;(TOOL|WORKFLOW|RUNTIME_PROMPT))*)?$"
+    },
+    "test_correspondence": {
+      "enum": [
+        "YES",
+        "NO",
+        "AMBIGUOUS",
+        "NA"
+      ]
+    },
+    "test_added": {
+      "enum": [
+        "YES",
+        "NO",
+        ""
+      ]
+    },
+    "test_modified": {
+      "enum": [
+        "YES",
+        "NO",
+        ""
+      ]
+    },
+    "test_removed": {
+      "enum": [
+        "YES",
+        "NO",
+        ""
+      ]
+    },
+    "code_evidence": {
+      "type": "string"
+    },
+    "test_evidence": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

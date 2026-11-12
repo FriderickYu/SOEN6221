@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3342|RUNTIME_PROMPT",
+  "review_item_id": "A018",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "system_prompt_planning.j2 Phase 3 step 1 + planning_file_editor/definition.py TOOL_DESCRIPTION: 'PLAN.md at the workspace root' → 'configured plan path (default .agents_tmp/PLAN.md)'",
+  "test_evidence": "",
+  "reason": "The planning agent's system prompt and model-visible tool description now give a different plan-file location; no test file changed (the example script is not a test).",
+  "notes": "PR describes this as no behavior change, but the operative instruction text the model receives changes the stated location."
+}

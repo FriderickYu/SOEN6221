@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A029",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "critic/impl/api/critic.py: SystemPromptEvent removed from TYPE_CHECKING-only import; runtime local import kept",
+  "test_evidence": "",
+  "reason": "A type-checking-only import removal has no runtime effect.",
+  "notes": ""
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR4923|RUNTIME_PROMPT",
+  "review_item_id": "A003",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "agent.ts AgentTool.updateDescriptionAndSchema baseDescription: greeting-responder agent entry and 'Hello' few-shot example -> removed",
+  "test_evidence": "No test files changed in the PR",
+  "reason": "The agent tool description sent to the model via setTools loses a delegation example; the PR changes only agent.ts, so no test corresponds.",
+  "notes": ""
+}

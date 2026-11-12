@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A015",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "local_conversation.py run()/arun() + _budget_exceeded_detail(): no cost stop → halts with ERROR/MaxBudgetReached; task/manager.py _create_task/_run_task: budget inherited, ERROR sub-run surfaced via set_error",
+  "test_evidence": "test_agent_status_transition.py test_execution_status_error_on_max_budget, test_finished_preserved_even_when_over_budget; test_task_manager.py TestTaskManagerBudget, TestRunErrorSurfacing",
+  "reason": "The run loop now stops on a cost budget and sub-agent ERROR results are returned to the parent; new tests assert the budget halt, FINISHED preservation, budget inheritance, and error detail.",
+  "notes": "test_subagent_schema.py TestAgentDefinitionMaxBudget checks frontmatter parsing (config support). TestRunErrorSurfacing tests only _run_error_detail, not the _run_task branch itself."
+}

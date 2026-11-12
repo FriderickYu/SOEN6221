@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR9987|RUNTIME_PROMPT",
+  "review_item_id": "A009",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "TOOL",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "workflow.ts WORKFLOW_TOOL_DESCRIPTION + WORKFLOW_PARAM_SCHEMA.scriptPath: 'script anywhere' → must resolve in saved dirs or generated root, other paths refused",
+  "test_evidence": "Inspected workflow.test.ts, workflow-saved.test.ts, storage.test.ts: no assertion on tool or scriptPath description text",
+  "reason": "The model-visible Workflow tool and scriptPath descriptions change, but no changed test checks that description text.",
+  "notes": ""
+}

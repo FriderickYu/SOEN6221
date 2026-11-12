@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A003",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "packages/core/src/tools/agent/agent.ts agent tool description: greeting-responder agent entry and 'Hello' few-shot example → removed",
+  "test_evidence": "No test files changed in the PR.",
+  "reason": "The model-visible agent tool description loses a delegation example; the PR changes no test.",
+  "notes": ""
+}

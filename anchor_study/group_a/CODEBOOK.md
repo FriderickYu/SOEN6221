@@ -4,7 +4,11 @@ For file navigation and submission, see the [Group A review manual](manual.md).
 
 ## 1. Review unit and evidence
 
-A harness event is **one repository, one PR, and one reviewed harness type**. A PR can have up to three confirmed events. Combine multiple behavioral changes of the same type into one event and list the individual changes in the evidence or reason. Record one row per PR and select at most one harness type. If several behavior changes fall under the selected type, describe them together in the **evidence or reason**.
+A harness event is **one repository, one PR, and one harness type**. A PR can have up to three events. Combine multiple behavioral changes of the same type into one event and list the individual changes in the **evidence or reason**. Assign each individual behavior change to exactly one type using §3.
+
+**Event rows (formal study).** Each row is one candidate event: the detector supplies the PR and a candidate type, and the reviewer judges **only that type**. Record `behavior_changed = YES` only when the PR contains an in-scope behavior change of the candidate type; `reviewed_harness_type` then equals the candidate type. If the PR's in-scope changes belong only to other types, record `NO` for this row and list those types in `other_harness_types`. Assess test correspondence and test operations only for the candidate type. A reviewer who checks a whole PR for missed changes, such as a detector-negative PR in validation, adds one row for each type they confirm.
+
+**Group A rows.** Group A recorded one row per PR with the type that best captures the PR's main behavior change (§3). Each Group A row is therefore one event of that type; other types in the same PR were not labeled.
 
 Start with your assigned [Reviewer A sheet](group_a_reviewer_a.csv) or [Reviewer B sheet](group_a_reviewer_b.csv). Keep `review_item_id`, `repository`, `pull_request_number`, `pr_url`, and `packet_path` as supplied. Keep the original row for each PR. For a PR with no confirmed behavior change, record the behavioral decision and reason in that row.
 
@@ -28,7 +32,7 @@ For a runtime prompt, establish that the changed text or assembly logic affects 
 
 Model catalogs, prices, display names, default sampling parameters, context-window values, provider feature flags, and code that converts requests or responses for one model API belong to the model layer, not the harness. Changes there are `NO` by default.
 
-Record `YES` only when the diff shows that the setting changes a harness decision on an existing runtime path, such as which tools are offered, when the agent summarizes, stops, or retries, or which instructions are sent. The effective value must differ from what the same model used before the PR. A new catalog entry that repeats the previous default changes nothing. Classify a qualifying change by the decision it affects, usually `WORKFLOW`.
+Record `YES` only when the diff shows that the setting changes a harness decision on an existing runtime path, such as which tools are offered, when the agent summarizes, stops, or retries, or which instructions are sent. The effective value must differ from what the same model used before the PR. A new catalog entry that repeats the previous default changes nothing. A path counts even when it is not the default, such as a fallback provider or an optional configuration, as long as the shipped code can reach it; name that path in `code_evidence`. Classify a qualifying change by the decision it affects, usually `WORKFLOW`.
 
 A change to a tool's own definition, such as its argument schema, stays `TOOL` even when its purpose is provider compatibility.
 
@@ -61,9 +65,11 @@ Use `reviewed_harness_type` when the evidence supports a type. Classify the chan
 | `WORKFLOW` | A change to task execution, such as routing, ordering, approvals, retry decisions, stopping, or handoffs between agents or execution stages. | Requiring approval before continuing a task is a workflow change. A retry confined to the implementation of one tool is normally a tool change. |
 | `RUNTIME_PROMPT` | A change to operative instructions delivered to the model, including system or planner instructions, model-visible tool descriptions, and how such instructions are selected, assembled, or injected. | Changing a model-visible tool description qualifies. Editing similar text used only in documentation or logs falls outside this type. |
 
-If more than one harness type qualifies, select the type that best captures the PR's main behavior change. Base the choice on the runtime effect shown in the diff.
+Only operative instructions, and the logic that selects, assembles, or injects them, are `RUNTIME_PROMPT`. Other content the model receives, such as tool results, filtered or replaced attachments, conversation history, or replayed reasoning, is not `RUNTIME_PROMPT` by itself; classify it with §2.1, §2.2, and §3.1.
 
-Leave the type blank when `behavior_changed` is `NO` or `AMBIGUOUS`. If an in-scope change is clear but its type is still uncertain, retain `behavior_changed = YES`, leave the type blank, and explain the competing interpretations in `reason` for adjudication.
+For a Group A row (one row per PR), if more than one harness type qualifies, select the type that best captures the PR's main behavior change, based on the runtime effect shown in the diff. For an event row, judge only the candidate type (§1).
+
+Leave the type blank when `behavior_changed` is `NO` or `AMBIGUOUS`. For a Group A row, if an in-scope change is clear but its type is still uncertain, retain `behavior_changed = YES`, leave the type blank, and explain the competing interpretations in `reason` for adjudication. For an event row, if it stays unclear whether an in-scope change belongs to the candidate type, record `AMBIGUOUS` and explain the competing interpretations in `reason`.
 
 ### 3.1 Tool versus Workflow
 
@@ -73,6 +79,8 @@ Ask: *would the change be visible if this one tool were called alone with the sa
 - **No → `WORKFLOW`.** The change happens around or between calls: whether, when, or in what order calls run; how results are filtered, stored, or reformatted after the tool returns and before the next model turn; how state is carried between steps; whether the task continues or stops; or how work is handed to another agent.
 
 Code that applies to all tool calls or results, such as middleware, schedulers, executors, or the agent loop, is usually `WORKFLOW` unless it changes one tool's own contract. The file location does not decide the type.
+
+**Agent application shell.** In a CLI, TUI, or server that runs the agent, changes that decide whether, when, or in what order user input reaches the agent, or how a run is started, restarted, queued, or cancelled, are `WORKFLOW`. Changes that only alter what people see are `NO`.
 
 **Subagents.** Changes to which subagents work can be handed to, how the handoff happens, or how a subagent's result returns to the parent are `WORKFLOW`. A change to the delegation tool's own arguments is `TOOL`. A change to its model-visible description is `RUNTIME_PROMPT`.
 
@@ -120,7 +128,7 @@ Evidence for one affected behavior can establish `YES` even if another subchange
 Classify operations at the level of the corresponding check. Compare the PR's base with its final merged state, as shown in **Files changed**, and ignore edits made between commits inside the PR. Count only checks that correspond to the selected behavior. More than one operation can apply to one event.
 
 - **Added:** a test function or test case that did not exist at the base, including a new test in an existing file. A test that is new in the final diff is added even if later commits in the PR edited it.
-- **Modified:** a test that existed at the base and whose expectation, input, or steps for the changed behavior differ in the final state. This includes a new case or expectation in an existing parameterized test, a snapshot update that changes an existing test's expectation, and an existing test rewritten under the same name to check the new behavior.
+- **Modified:** a test that existed at the base and whose expectation, input, or steps for the changed behavior differ in the final state. This includes a new case or expectation in an existing parameterized test, a snapshot update that changes an existing test's expectation, and an existing test rewritten under the same name to check the new behavior. A re-recorded cassette or other recorded model or API exchange counts when an existing test replays it and the recording changed because the behavior changed, for example because the agent now sends different tools or requests. A re-recording caused only by a model-name change or a routine refresh does not count.
 - **Not modified:** edits to setup, mocks, fixtures, helpers, imports, names, or formatting that only keep a test running without changing what it checks about the changed behavior. A changed helper or expected output counts only when an existing test uses it to check the changed behavior (see 4).
 - **Removed:** a test that existed at the base, is gone in the final state, and checked behavior that the same PR retires. When a new test with a different name replaces a deleted one, record the new test as added and the old test as removed only if its behavior was retired.
 

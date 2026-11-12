@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A018",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "system_prompt_planning.j2 + planning_file_editor/definition.py tool description: write PLAN.md 'at the root of your workspace' → configured path, default .agents_tmp/PLAN.md",
+  "test_evidence": "No test files changed in the PR.",
+  "reason": "The planning system prompt and model-visible tool description now give a different plan file location; no test is changed.",
+  "notes": "Example script change (24_planning_agent_workflow.py) is not harness code."
+}

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A022",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "send-message.ts SendMessageTool parameter schema: oneOf [required to | required task_id] → removed",
+  "test_evidence": "No test files changed; send-message.test.ts reported passing unchanged.",
+  "reason": "The tool's argument schema changes, making send_message offerable on Anthropic-backed models; no test is changed.",
+  "notes": "Provider-compatibility motive, but a tool argument-schema change stays TOOL per section 2.1."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR5503|WORKFLOW",
+  "review_item_id": "A036",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "other_harness_types": "",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "checkpoint_tui.py _run_checkpoint_tui_async + _detect_entity_type: Flow checkpoints resumed/forked via Crew.from_checkpoint/fork → Flow.from_checkpoint/fork + kickoff_async; flow.py kickoff_async is_restoring now true when checkpoint_completed_methods set (state no longer cleared on resume)",
+  "test_evidence": "No test files changed (only checkpoint_tui.py and flow.py modified)",
+  "reason": "How a checkpointed run is restarted and which execution state carries over is a workflow change in the CLI shell and Flow loop; the PR changes no tests.",
+  "notes": ""
+}

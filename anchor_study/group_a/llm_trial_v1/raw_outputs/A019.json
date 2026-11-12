@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A019",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "subagent-manager.ts SubagentManager.refreshCache(): 'session' subagents dropped on refresh → copied from old cache",
+  "test_evidence": "No test files changed in the PR.",
+  "reason": "Session subagents now remain available for delegation after a forced cache refresh; no test is changed.",
+  "notes": ""
+}

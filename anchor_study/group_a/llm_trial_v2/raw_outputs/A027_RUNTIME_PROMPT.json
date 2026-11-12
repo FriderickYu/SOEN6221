@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR2490|RUNTIME_PROMPT",
+  "review_item_id": "A027",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "filesystem.py wrap_model_call/awrap_model_call: fixed FILESYSTEM_SYSTEM_PROMPT → _FILESYSTEM_SYSTEM_PROMPT_TEMPLATE formatted with artifacts_root-based large_tool_results prefix",
+  "test_evidence": "test_end_to_end.py test_deep_agent_artifacts_root_system_prompt_and_eviction asserts '/workspace/large_tool_results/' in captured system message",
+  "reason": "The system prompt now tells the model to look for offloaded results under the configured artifacts_root; the added end-to-end test checks the substituted path in the system prompt.",
+  "notes": ""
+}

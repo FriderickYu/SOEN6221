@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A036",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "checkpoint_tui.py _run_checkpoint_tui_async(): flow checkpoints resumed via Crew.from_checkpoint/fork → Flow.from_checkpoint/fork + kickoff_async; flow.py kickoff_async is_restoring now true when checkpoint_completed_methods set",
+  "test_evidence": "No test files changed in the PR",
+  "reason": "Checkpoint resume/fork now routes Flow checkpoints through Flow APIs and preserves completed-method state on resume, but the PR changes no tests.",
+  "notes": ""
+}

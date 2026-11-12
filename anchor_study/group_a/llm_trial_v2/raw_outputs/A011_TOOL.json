@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3582|TOOL",
+  "review_item_id": "A011",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "terminal/impl.py TerminalExecutor.__call__ + definition.py looks_like_python_literal_argument: literal-shaped command sent to shell → rejected pre-execution with TerminalObservation(is_error=True) hint (skipped when is_input)",
+  "test_evidence": "tests/tools/terminal/test_literal_arg_guard.py test_literal_command_returns_structured_error_without_shell, test_python_literals_are_detected, test_is_input_path_skips_guard",
+  "reason": "The terminal tool now rejects Python/JSON literal commands with an error result instead of executing them; the new test file asserts the error observation, that the shell is not reached, and the is_input bypass.",
+  "notes": ""
+}

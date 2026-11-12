@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR6626|TOOL",
+  "review_item_id": "A007",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "mcp_tools.py _build_transport/_load_tools_from_config/_make_stateless_tool/resolve_and_load_mcp_tools: stdio MCP server without cwd inherited backend dir -> project/explicit servers launch in ProjectContext.user_cwd",
+  "test_evidence": "test_mcp_tools.py new test_stdio_session_cwd and test_stdio_cwd_follows_winning_config assert server cwd and relative file result",
+  "reason": "The execution directory of stdio MCP tools changes, altering what a single tool call can read and return; new tests invoke the tools and assert the cwd and output.",
+  "notes": ""
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR4923|TOOL",
+  "review_item_id": "A003",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "RUNTIME_PROMPT",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "agent.ts AgentTool.updateDescriptionAndSchema baseDescription: only greeting-responder example text removed; schema, arguments, execution unchanged",
+  "test_evidence": "",
+  "reason": "The only change is to the agent tool's model-visible description, which is RUNTIME_PROMPT; the tool's arguments, execution and result are untouched.",
+  "notes": ""
+}

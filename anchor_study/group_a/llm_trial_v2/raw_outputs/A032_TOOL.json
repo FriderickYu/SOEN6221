@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR7029|TOOL",
+  "review_item_id": "A032",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "Inspected mcp/tool_resolver.py _resolve_native/_resolve_amp and tools/mcp_native_tool.py MCPNativeTool: only adds a server_reference attribute/property; name, description, args_schema, _run and results unchanged, and no code in the diff reads it.",
+  "test_evidence": "",
+  "reason": "Storing the AMP slug as metadata on the tool does not change which tools are offered, their arguments, execution, or returned results.",
+  "notes": "Description says downstream hooks/policies could use the attribute, but no such consumer is in the diff."
+}

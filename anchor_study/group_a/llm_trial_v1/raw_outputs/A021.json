@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A021",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "interpreter.py tokenizer/_compile_statement/_eval_binary_operation/_store_index: repl tool rejected != and index assignment → supports != and STORE_INDEX (items[i] = v)",
+  "test_evidence": "test_interpreter.py test_inequality_works_in_expressions_and_if_conditions, test_compiler_emits_store_index_for_index_assignment",
+  "reason": "The repl tool now executes != comparisons and index assignment; new interpreter tests assert both results and emitted opcodes.",
+  "notes": "Also RUNTIME_PROMPT: middleware.py adds 'Use the exact literal casing True, False, and None' to the repl system prompt, covered by updated snapshots and a new assertion in test_system_prompt_includes_rendered_foreign_function_docs."
+}

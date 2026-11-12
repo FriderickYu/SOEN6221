@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR7248|WORKFLOW",
+  "review_item_id": "A030",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "other_harness_types": "TOOL",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "coreToolScheduler.ts schedule(), Session.ts runToolCalls, nonInteractiveCli.ts: batch siblings of enter_plan_mode executed → denied with EXECUTION_DENIED (findPlanModeEntryBatchBoundaryIndex); enter_plan_mode exempt from persistence gate/offload",
+  "test_evidence": "coreToolScheduler.test.ts 'isolates enter_plan_mode as a batch boundary...' and 'keeps siblings suppressed when enter_plan_mode itself fails'; Session.test.ts and nonInteractiveCli.test.ts 'isolates enter_plan_mode...'; plan-mode-entry-policy.test.ts",
+  "reason": "Multi-tool batches containing enter_plan_mode now execute only the entry call and deny siblings across core, ACP, and headless; new tests assert sibling denial, ordering, budget, and reminder preservation.",
+  "notes": ""
+}

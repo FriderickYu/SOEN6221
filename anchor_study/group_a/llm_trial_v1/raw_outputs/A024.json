@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A024",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "app.py _handle_restart_command → detached _run_restart_respawn task; duplicate /restart rejected; errors shown as ErrorMessage",
+  "test_evidence": "",
+  "reason": "The change keeps the TUI chat input responsive during the user's /restart server respawn; it touches client UI and server lifecycle handling, not an agent-callable tool, the agent's execution flow, or instructions sent to the model.",
+  "notes": "Possible WORKFLOW reading: prompts typed during restart are queued and a duplicate /restart no longer discards them, but this is client input queuing around a user command, not agent task execution. test_app.py adds restart tests and un-nests two unrelated goal-sync tests."
+}

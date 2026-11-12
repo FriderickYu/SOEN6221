@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3535|RUNTIME_PROMPT",
+  "review_item_id": "A039",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "system_prompt.j2: hardcoded identity line → <SOUL>{{ soul_content }}</SOUL>; base.py _resolved_template_kwargs injects _load_soul_md() (~/.openhands/SOUL.md or default)",
+  "test_evidence": "test_prompt_snapshot.py added test_soul_default_snapshot/test_soul_custom_snapshot (soul__*.txt); existing parametrized snapshot files updated with <SOUL> tags; test_soul_md.py loader tests added",
+  "reason": "The system prompt identity is now wrapped in SOUL tags and selectable from a file or kwarg; new snapshot and loader tests check it, and existing matrix snapshots' expectations changed.",
+  "notes": ""
+}

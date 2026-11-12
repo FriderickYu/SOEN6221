@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A001",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "test_correspondence": "YES",
+  "test_added": "NO",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "middleware/async_subagents.py ASYNC_TASK_TOOL_DESCRIPTION: \"remote LangGraph server\" → \"remote server\" (lines 1 and 5)",
+  "test_evidence": "smoke_tests/snapshots/system_prompt_with_sync_and_async_subagents_tools.json start_async_task description updated",
+  "reason": "The model-visible start_async_task tool description changed wording; the rendered tool-definition snapshot expectation was updated accordingly.",
+  "notes": "Other edits are docstrings only. The consuming smoke test is not in the diff; linkage inferred from snapshot path. Information change is small (drops server type), so YES is borderline."
+}

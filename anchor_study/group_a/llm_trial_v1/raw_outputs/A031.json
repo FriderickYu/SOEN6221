@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A031",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "talon/subagents.py: task tool description + _DELEGATION_CONTRACT; _compile_fresh system_prompt → _SUBAGENT_CONTRACT prepended; defaults/AGENTS.md delegation guidance rewritten",
+  "test_evidence": "No test files changed in the PR.",
+  "reason": "New delegation and subagent instructions are injected into the task tool description and child system prompt; no test is changed.",
+  "notes": ""
+}

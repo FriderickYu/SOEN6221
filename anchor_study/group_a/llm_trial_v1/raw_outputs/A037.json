@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A037",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "graph.py create_deep_agent + subagents.py create_sub_agent append UnsupportedContentMiddleware last; filesystem.py wrap_model_call scrub removed: filter now uses request.model after caller overrides and also runs in subagents",
+  "test_evidence": "test_end_to_end.py TestMultimodalProfileScrubRuntimeModelSwitch (switch_to_text_only_model_scrubs_image etc.), TestMultimodalProfileScrubSubagents.test_subagents_get_the_filter",
+  "reason": "Middleware that filters unsupported content before each model call moved to the end of the stack, so it applies to the runtime-selected model and to subagents; new end-to-end tests assert this.",
+  "notes": "Removed _file_block_supported unit tests in test_filesystem_middleware_init.py cover logic that was moved, not retired, so they are not counted as removed; test_file_reference_reaches_model_unchanged gained a url case for unchanged behavior."
+}

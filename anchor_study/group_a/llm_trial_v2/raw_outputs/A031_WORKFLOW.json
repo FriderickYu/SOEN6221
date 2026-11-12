@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR6674|WORKFLOW",
+  "review_item_id": "A031",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "RUNTIME_PROMPT",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "subagents.py TaskTools.bind task description + _DELEGATION_CONTRACT; _compile_fresh system_prompt prefixed with _SUBAGENT_CONTRACT; defaults/AGENTS.md text: only instruction text changed",
+  "test_evidence": "",
+  "reason": "Routing, tool attachment, handoff mechanics and result return in task()/_compile_fresh are unchanged; every change is model-visible instruction text, which is RUNTIME_PROMPT.",
+  "notes": ""
+}

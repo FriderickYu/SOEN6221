@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR5591|TOOL",
+  "review_item_id": "A014",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "e2b_sandbox_tool/e2b_base_tool.py E2BBaseTool + e2b_exec_tool.py E2BExecTool, e2b_python_tool.py E2BPythonTool, e2b_file_tool.py E2BFileTool: none → three new agent-callable sandbox tools, exported in crewai_tools/__init__.py",
+  "test_evidence": "No test file in the changed-file list.",
+  "reason": "The PR adds new callable tools with their own argument schemas, sandbox lifecycle and results; the diff is complete and contains no automated test.",
+  "notes": ""
+}

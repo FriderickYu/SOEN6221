@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3466|TOOL",
+  "review_item_id": "A002",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "tool.py ToolDefinition.acall restored as executor wrapper around __call__; docstring says SDK internal dispatch does not call it",
+  "test_evidence": "",
+  "reason": "Restores a public direct-call API wrapper for compatibility; the agent's tool dispatch still goes through __call__, so no agent-callable tool behavior changes.",
+  "notes": "Base code ran without acall, so no runtime caller exists on the agent path in the shown evidence."
+}

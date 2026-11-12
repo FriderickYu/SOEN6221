@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A009",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "workflow-saved.ts readWorkflowFileSecurely() + getWorkflowScriptRoots(): Workflow scriptPath accepted only in saved dirs → also <projectDir>/workflows/generated; refusal error now lists checked/refused roots",
+  "test_evidence": "workflow-saved.test.ts 'resolveSavedWorkflowScript — generated-scripts root' (new cases) + modified '{scriptPath} into a symlinked root is refused' expectation",
+  "reason": "The Workflow tool's scriptPath access restriction now accepts a new trusted root and returns a richer refusal error; new tests check loads and refusals under that root, and existing refusal tests change their expected error.",
+  "notes": "Also RUNTIME_PROMPT: scriptPath schema description and tool description text now name the accepted roots. Confirmation-dialog/getDescription labels are UI-only; their tests in workflow.test.ts are not counted."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR6690|RUNTIME_PROMPT",
+  "review_item_id": "A016",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "TOOL",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "Inspected wait_tool.py _DESCRIPTION_TEMPLATE/_build_description/_sync_description_with_cap: description belongs only to the newly added WaitTool; no existing prompt or tool description edited.",
+  "test_evidence": "",
+  "reason": "The model-visible description and its cap-sync logic are part of introducing the new WaitTool (TOOL), not a change to existing operative instructions.",
+  "notes": "Competing reading: the new description gives explicit when/when-not-to-use guidance and has dedicated assembly logic, tested by test_description_explains_when_to_use_it and test_advertised_cap_matches_enforced_cap; treated as part of the TOOL addition because a description edit is RUNTIME_PROMPT only when edited alone."
+}

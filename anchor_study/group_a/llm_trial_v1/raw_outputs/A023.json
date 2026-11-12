@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A023",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "shell.ts ShellToolInvocation executeBackground settle: outputStream.end() then immediate registry complete/fail/cancel → endStreamThenSettle() waits for stream 'finish'/'error'/10s timeout before transition",
+  "test_evidence": "shell.test.ts describe 'background settle waits for the output stream flush': holds transition until finish / transitions on error / transitions after flush timeout",
+  "reason": "The shell tool's background execution now marks a job terminal only after its output file is flushed; new tests assert registry.complete is withheld until finish, error, or timeout.",
+  "notes": "Consumers of the terminal status are /tasks and the status sidecar file; model-side reading of the sidecar is implied by the PR description rather than shown in the diff. Default stream mock gained once() (setup only)."
+}

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A027",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "filesystem.py _process_large_message/_evict_and_truncate_messages + summarization.py __init__: fixed /large_tool_results, /conversation_history → prefixed by CompositeBackend.artifacts_root",
+  "test_evidence": "test_artifacts_root.py test_large_tool_result_eviction_uses_artifacts_root; test_end_to_end.py TestArtifactsRoot test_deep_agent_artifacts_root_conversation_history_offload",
+  "reason": "With a custom artifacts_root, evicted tool results and offloaded history are written under the new root; new tests assert the paths used.",
+  "notes": "RUNTIME_PROMPT also present: FILESYSTEM system prompt path now templated by the prefix (checked in test_deep_agent_artifacts_root_system_prompt_and_eviction). Removed TestCustomHistoryPathPrefix covers history_path_prefix, which is deprecated but still applied, so not counted as removed."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR5591|RUNTIME_PROMPT",
+  "review_item_id": "A014",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "TOOL",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "Inspected e2b_exec_tool.py / e2b_python_tool.py / e2b_file_tool.py description fields: they belong only to the newly added tools; no existing system prompt or tool description edited.",
+  "test_evidence": "",
+  "reason": "The only model-visible text is the description of newly added E2B tools, which is part of the new-tool (TOOL) change rather than a separate edit to existing operative instructions.",
+  "notes": "Competing reading: new tool descriptions (e.g. E2BFileTool chunked write/append guidance) are model-visible instructions; treated as part of the TOOL addition because the rule makes a description edit RUNTIME_PROMPT only when it is edited alone."
+}

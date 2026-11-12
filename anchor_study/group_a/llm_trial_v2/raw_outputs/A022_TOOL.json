@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR7989|TOOL",
+  "review_item_id": "A022",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "send-message.ts SendMessageTool constructor parameter schema: oneOf [required to | required task_id] → removed",
+  "test_evidence": "",
+  "reason": "send_message's argument schema no longer requires to or task_id at schema level, so the tool can be offered to Anthropic-backed models; the PR changes no test file.",
+  "notes": "Schema change made for provider compatibility stays TOOL per section 2.1."
+}

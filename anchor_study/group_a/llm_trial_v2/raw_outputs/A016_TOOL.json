@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR6690|TOOL",
+  "review_item_id": "A016",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "tools/wait_tool/wait_tool.py WaitTool._run/_arun/_resolve_duration: none → new callable tool that sleeps, clamps to max_seconds, rejects negative/NaN, never cached; exported in crewai_tools/__init__.py",
+  "test_evidence": "tests/tools/wait_tool_test.py test_caps_long_waits, test_waits_requested_duration, test_negative_seconds_is_rejected_when_passed_positionally, test_waits_are_never_cached (all new)",
+  "reason": "The PR adds a new agent-callable WaitTool; the new test file asserts its sleep duration, capping, validation errors, result text and caching behavior.",
+  "notes": ""
+}

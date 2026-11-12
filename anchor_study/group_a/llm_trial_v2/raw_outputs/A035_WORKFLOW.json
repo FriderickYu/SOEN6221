@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR4018|WORKFLOW",
+  "review_item_id": "A035",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "other_harness_types": "RUNTIME_PROMPT",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "YES",
+  "code_evidence": "conversation_service._resolve_agent_from_profile + resolver.resolve_agent_profile: dangling skill_refs raised DanglingSkillRef (launch 422), discovery skipped for default [] → no skill launch failure, discovery always for OpenHands, skipped for ACP; llm.py completion/acompletion/responses/aresponses: stream without on_token raised ValueError → falls back to non-streaming",
+  "test_evidence": "test_llm_completion.py test_llm_streaming_without_callback_degrades (replaces removed test_llm_streaming_not_supported); test_agent_profile_conv_start.py test_openhands_default_profile_triggers_discovery (replaces skips_discovery), test_acp_profile_resolves_to_acp_agent modified, test_dangling_skill_ref_returns_422 removed; test_resolver.py test_seed_then_resolve_with_narrower_catalog_does_not_dangle added, test_skill_refs_dangling_raises removed",
+  "reason": "Profile launches no longer fail on skill-catalog drift, run discovery differently, and an LLM stream/callback mismatch no longer crashes the run; added/rewritten tests check the new launch and degrade paths, and the removed tests checked the retired 422/raise behavior.",
+  "notes": "The forced llm.stream=True in conversation_service (tested by test_openhands_profile_forces_llm_stream_true) was treated as a model/display setting, not counted. The LLM fallback lives in the model layer but was counted because it decides whether the run continues or crashes."
+}

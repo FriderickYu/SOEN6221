@@ -1,0 +1,16 @@
+{
+  "event_id": "DIAGNOSTIC|langchain-ai_deepagents|PR6679|WORKFLOW",
+  "review_item_id": "A020",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "store_archive.py _register + new _compatible_scope, append(): legacy Slack thread session with parent-channel scope raised ValueError → accepted, chunks written under stored scope",
+  "test_evidence": "test_store_archive.py test_legacy_slack_session_accepts_parent_scope_without_moving_history, test_empty_legacy_slack_registration_accepts_parent_scope, test_legacy_scope_compatibility_rejects_other_scopes_and_deleting_sessions",
+  "reason": "Turn and delivered-reply persistence for legacy Slack sessions now succeeds instead of failing, changing conversation state carried across turns; new tests assert append/delivery, dedup, vector cleanup and rejected transitions.",
+  "notes": "Typed WORKFLOW as state carried between steps; the archive callers are not shown, so whether the old ValueError also aborted the turn is not visible."
+}

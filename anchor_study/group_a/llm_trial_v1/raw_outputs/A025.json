@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A025",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "crew_agent_executor.py _invoke_loop_react/_ainvoke_loop_react + experimental/agent_executor.py call_llm_and_parse: response_model=self.response_model → None when original_tools; native tool loops (_invoke_loop_native_tools, call_llm_native_tools) → response_model=None; agent/core.py _build_output_from_result + lite_agent.py _execute_core: model_validate_json tried before Converter LLM call",
+  "test_evidence": "test_agent_executor.py test_call_llm_and_parse_does_not_pass_response_model_with_tools, test_call_llm_native_tools_does_not_pass_response_model_with_tools (assert get_llm_response kwargs response_model is None)",
+  "reason": "The agent loop no longer requests structured output on mid-loop tool turns, and post-run formatting skips the converter call when raw output already validates; two added tests assert response_model is None in the experimental executor's ReAct and native-tool paths, while the crew_agent_executor paths and the direct-validation fallback have no dedicated new test.",
+  "notes": "Possible TOOL reading: re-recorded cassettes show the structured_output tool no longer offered alongside agent tools, but the decision is made in the executor loop for all calls (section 2.1 classifies by decision, usually WORKFLOW). Cassette re-recordings and model-name bumps in provider tests (test_anthropic.py, test_bedrock.py, test_google.py, etc.) and conftest.py VCR changes are fixture/support edits, not counted as modified tests."
+}

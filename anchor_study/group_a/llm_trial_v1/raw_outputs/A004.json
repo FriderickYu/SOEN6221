@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A004",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "llms/constants.py GEMINI_MODELS, constants.py/CLI catalogs, llm.py and gemini/completion.py get_context_window_size(): added gemini-3.8-flash entries (1048576)",
+  "test_evidence": "",
+  "reason": "Model catalog, CLI picker and context-window entries are model-layer settings; the diff shows no harness decision (summarize, stop, tools offered) whose effective value changes.",
+  "notes": "Context-window value could feed context-window management, but the diff neither shows that consumer nor the pre-PR fallback value for this model, so the model-layer default (NO) applies."
+}

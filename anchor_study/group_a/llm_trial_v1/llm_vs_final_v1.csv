@@ -1,0 +1,12 @@
+review_item_id,repository,field,final,llm
+A004,crewAIInc/crewAI,behavior_changed,YES,NO
+A004,crewAIInc/crewAI,reviewed_harness_type,WORKFLOW,
+A004,crewAIInc/crewAI,test_correspondence,NO,NA
+A024,langchain-ai/deepagents,behavior_changed,YES,NO
+A024,langchain-ai/deepagents,reviewed_harness_type,WORKFLOW,
+A024,langchain-ai/deepagents,test_correspondence,YES,NA
+A024,langchain-ai/deepagents,test_added,YES,
+A024,langchain-ai/deepagents,test_modified,YES,
+A024,langchain-ai/deepagents,test_removed,NO,
+A025,crewAIInc/crewAI,test_modified,YES,NO
+A035,OpenHands/software-agent-sdk,reviewed_harness_type,WORKFLOW,RUNTIME_PROMPT

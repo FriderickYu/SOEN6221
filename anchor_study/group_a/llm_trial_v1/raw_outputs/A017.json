@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A017",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "workspace-extensions.ts / workspace-extensions-controller.ts daemon extension install/update routes (interactive waiting_for_input, interactions endpoint, supersede, pre-queue source validation); App.tsx /extensions manage → ExtensionsManagerPage UI",
+  "test_evidence": "",
+  "reason": "All changes concern user-driven extension management (daemon REST endpoints, SDK client, Web Shell UI); no agent-callable tool, agent execution flow, or model-visible instruction changes.",
+  "notes": "Extension installs can later change which skills/MCP tools sessions load, but the diff only changes the human admin install/interaction path, not any harness decision. Many tests changed (server.test.ts, ExtensionsManagerPage.test.tsx, DaemonClient.test.ts) but for out-of-scope behavior."
+}

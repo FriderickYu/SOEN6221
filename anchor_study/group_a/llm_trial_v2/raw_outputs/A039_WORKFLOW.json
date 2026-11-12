@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3535|WORKFLOW",
+  "review_item_id": "A039",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "RUNTIME_PROMPT",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "Inspected base.py _load_soul_md/_resolved_template_kwargs and system_prompt.j2; changes only affect system-prompt content, not routing, ordering, stopping, or state",
+  "test_evidence": "",
+  "reason": "The PR only changes how the identity line of the system prompt is selected and injected, which is RUNTIME_PROMPT; no execution-flow change exists.",
+  "notes": ""
+}

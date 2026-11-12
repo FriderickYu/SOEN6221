@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR6850|RUNTIME_PROMPT",
+  "review_item_id": "A012",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "YES",
+  "code_evidence": "prompts.py Prompts.task_execution + new _build_date_block: 'Current Date' appended to system/standard prompt (now also on kickoff path); core.py _inject_date_to_task (task.description append) removed",
+  "test_evidence": "test_agent_inject_date.py added test_inject_date_reaches_system_prompt_on_kickoff/_on_task_execution, _without_system_prompt, _custom_format, _does_not_accumulate; removed test_agent_inject_date etc. (task.description checks)",
+  "reason": "Date injection moves from task description into the assembled prompt; new tests assert the date in LLM system/user messages, and old tests of the retired task-description injection are deleted.",
+  "notes": "Doubt: the date line is context rather than a directive; counted as RUNTIME_PROMPT because it changes system-prompt assembly. Renamed tests counted as added, old ones removed since their behavior was retired."
+}

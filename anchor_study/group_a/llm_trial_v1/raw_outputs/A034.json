@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A034",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "core utils/formatters.ts formatMemoryUsage(): unit chosen from raw bytes → from rounded figure ('1024.0 KB' → '1.0 MB'); CLI and serve copies replaced by re-export",
+  "test_evidence": "",
+  "reason": "Only the unit label of the same quantity changes in a footer/diagnostic readout; even if any copy reaches the model, this is presentation of the same information under rule 2.2.",
+  "notes": "Comment mentions shell/diagnostics paths in core use formatMemoryUsage, but the diff does not show model-visible use, and the change would be presentation-only anyway."
+}

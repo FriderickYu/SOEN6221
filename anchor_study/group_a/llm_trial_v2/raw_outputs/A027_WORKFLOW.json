@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR2490|WORKFLOW",
+  "review_item_id": "A027",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "other_harness_types": "RUNTIME_PROMPT",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "filesystem.py _process_large_message/_evict_and_truncate_messages + summarization.py __init__: fixed /large_tool_results, /conversation_history → {CompositeBackend.artifacts_root}/... prefixes",
+  "test_evidence": "test_artifacts_root.py test_large_tool_result_eviction_uses_artifacts_root etc.; test_end_to_end.py TestArtifactsRoot conversation_history_offload and human_message_eviction tests",
+  "reason": "With a custom artifacts_root, evicted tool results, evicted human messages and summarization history are stored and referenced under a new path; added tests assert the new paths.",
+  "notes": "Removed TestCustomHistoryPathPrefix not counted as removed: history_path_prefix is still honored via deprecated kwarg."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3821|WORKFLOW",
+  "review_item_id": "A029",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "critic.py module TYPE_CHECKING import: SystemPromptEvent removed; runtime local import in APIBasedCritic.evaluate unchanged",
+  "test_evidence": "",
+  "reason": "Removing a type-checking-only import has no runtime effect; evaluate, should_refine and get_followup_prompt are untouched.",
+  "notes": ""
+}

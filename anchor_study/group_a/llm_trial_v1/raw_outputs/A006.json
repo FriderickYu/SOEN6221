@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A006",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "prompts.ts 'Plan before uncertain work': enter plan mode for uncertain work → do not enter plan mode without user opt-in; enterPlanMode.ts enterPlanModeToolDescription: proactive use → only after explicit user request",
+  "test_evidence": "prompts.test.ts 'does not tell the model to enter plan mode without user opt-in'; enterPlanMode.test.ts 'should require user opt-in in the tool description'; prompts.test.ts.snap updated system prompt snapshots",
+  "reason": "System prompt and model-visible tool description now forbid self-initiated plan mode; new assertions check the wording and existing snapshot tests' expected prompt text changed.",
+  "notes": ""
+}

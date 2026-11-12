@@ -1,0 +1,16 @@
+{
+  "event_id": "DIAGNOSTIC|crewAIInc_crewAI|PR7284|WORKFLOW",
+  "review_item_id": "A004",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "llms/constants.py GEMINI_MODELS, llm.py LLM_CONTEXT_WINDOW_SIZES, gemini/completion.py context_windows, CLI catalogs: add gemini-3.8-flash entries; native routing (_matches_provider_pattern 'gemini-') and native window (1M default → 891289) unchanged",
+  "test_evidence": "",
+  "reason": "Model-catalog and context-window entries are model-layer settings; on the native path routing and the effective window are identical before and after, and the diff shows no harness decision that consumes the changed value.",
+  "notes": "Only effective-value change is on the optional LiteLLM path (is_litellm=True): LLM.get_context_window_size 8192*0.85=6963 → 891289; the consumer that would turn this into a summarize/stop decision is not in the evidence, so NO by the 2.1 default rather than YES."
+}

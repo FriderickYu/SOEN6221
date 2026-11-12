@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR6366|TOOL",
+  "review_item_id": "A037",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "WORKFLOW",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "filesystem.py wrap_model_call/awrap_model_call: scrub removed; new unsupported_content.py UnsupportedContentMiddleware filters request messages; read_file's own result unchanged",
+  "test_evidence": "",
+  "reason": "The multimodal scrub runs on the model request after read_file returns and also covers user messages, so a lone read_file call returns the same result; the change belongs to WORKFLOW.",
+  "notes": ""
+}

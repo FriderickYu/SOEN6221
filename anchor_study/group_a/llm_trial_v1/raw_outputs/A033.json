@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A033",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "resolve_model_config.py MODELS['kimi-k2.6'] eval catalog entry; model_features.py SEND_REASONING_CONTENT_MODELS += kimi-k2.6",
+  "test_evidence": "",
+  "reason": "A new model catalog entry, sampling default and provider feature flag are model-layer settings; the diff shows no change to tools offered, stopping, retries or instructions.",
+  "notes": "test_kimi_k2_6_config added but checks only catalog values."
+}

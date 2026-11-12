@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR2429|RUNTIME_PROMPT",
+  "review_item_id": "A001",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "NO",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "async_subagents.py ASYNC_TASK_TOOL_DESCRIPTION (start_async_task description): 'remote LangGraph server' → 'remote server' (2 places)",
+  "test_evidence": "smoke_tests/snapshots/system_prompt_with_sync_and_async_subagents_tools.json start_async_task description updated",
+  "reason": "The model-visible tool description no longer says the subagent runs on a LangGraph server; the rendered-tools snapshot used by the smoke test was updated to match.",
+  "notes": "Borderline: a small wording change that drops the 'LangGraph' server type; other edits are docstrings only. The smoke test that reads the snapshot is not shown in the input."
+}

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A008",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "canvas_extensions_router.py new REST endpoints + installed.py get_installed_canvas_extension_manifest(): frontend-facing manifest field only",
+  "test_evidence": "",
+  "reason": "The change adds agent-server REST endpoints that give the Canvas frontend extension manifests; no agent-callable tool, execution flow, or model-visible instruction is touched.",
+  "notes": "Tests in test_canvas_extensions_router.py cover the REST/UI surface only, which is out of harness scope."
+}

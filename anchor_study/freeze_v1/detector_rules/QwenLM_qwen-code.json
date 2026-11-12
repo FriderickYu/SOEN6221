@@ -1,0 +1,130 @@
+{
+ "repo": "QwenLM/qwen-code",
+ "rule_version": "anchor-r1.1-QwenLM_qwen-code",
+ "derived_from": "New TypeScript rules written for the Anchor run from the QwenLM/qwen-code main tree (queried 2026-11-04). Not derived from Python AST rules. Must be audited against in-window changed paths (see output rule_path_audit).",
+ "change_log": [
+  "anchor-r1.0: initial TypeScript rules.",
+  "anchor-r1.1 (2026-11-05, after rule_path_audit of run anchor-20261105T0000Z, approved by the study owner): added WORKFLOW patterns for agent-orchestration files previously classified NON_HARNESS: memory/{extractionAgentPlanner,dreamAgentPlanner,skillReviewAgentPlanner,memory-scoped-agent-config}.ts, utils/{forkedAgent,sideQuery}.ts, followup/suggestionGenerator.ts, managed-runtime/managed-harness-factory.ts."
+ ],
+ "order": [
+  "ci_config",
+  "test",
+  "test_support",
+  "eval",
+  "prompt_file",
+  "exclude",
+  "tool",
+  "workflow",
+  "skill_paths"
+ ],
+ "ci_config": [
+  "^\\.github/(workflows|actions)/",
+  "^\\.circleci/",
+  "(^|/)\\.gitlab-ci\\.yml$"
+ ],
+ "test": [
+  "\\.(test|spec)\\.[cm]?[jt]sx?$",
+  "^integration-tests/.+\\.[cm]?[jt]sx?$",
+  "^packages/[^/]+/(src/)?(.+/)?__tests__/.+\\.[cm]?[jt]sx?$",
+  "^packages/sdk-python/tests/(.+/)?test_[^/]*\\.py$",
+  "^packages/sdk-python/tests/(.+/)?conftest\\.py$",
+  "^packages/sdk-java/.+/src/test/.+\\.java$"
+ ],
+ "test_support": [
+  "(^|/)__snapshots__/",
+  "(^|/)__fixtures__/",
+  "(^|/)__mocks__/",
+  "(^|/)(test-utils|test-helpers|mocks|fixtures)/",
+  "\\.test-helper\\.[cm]?[jt]sx?$",
+  "^integration-tests/",
+  "^packages/[^/]+/test/",
+  "^packages/sdk-python/tests/",
+  "^scripts/tests/",
+  "(^|/)vitest\\.config\\.[cm]?[jt]s$",
+  "(^|/)vitest\\.setup\\.[cm]?[jt]s$"
+ ],
+ "eval": [
+  "^\\.qwen/e2e-tests/",
+  "^integrations/test-failure-explorer/",
+  "(^|/)evals?/",
+  "(^|/)benchmarks?/"
+ ],
+ "exclude": [
+  "(^|/)(package-lock\\.json|pnpm-lock\\.yaml|yarn\\.lock|uv\\.lock|poetry\\.lock)$",
+  "(^|/)(package\\.json|tsconfig[^/]*\\.json|LICENSE|NOTICE|CHANGELOG\\.md|\\.npmrc|\\.prettierrc[^/]*|\\.prettierignore|\\.eslintrc[^/]*|eslint\\.config\\.[cm]?js|\\.editorconfig|\\.gitignore|\\.gitattributes|\\.dockerignore|Dockerfile|Makefile|esbuild\\.config\\.[cm]?js|pyproject\\.toml|pom\\.xml)$",
+  "^\\.(github|husky|vscode|agents|claude|cursor|qwen)/",
+  "(^|/)(AGENTS|CLAUDE|QWEN|GEMINI)\\.md$",
+  "^(docs|examples|scripts|integrations|hello)/",
+  "^packages/(cli|web-shell|managed-agent-server|cua-driver|sdk-java|sdk-typescript|sdk-python|channels|vscode-ide-companion|qwen-live|acp-bridge|live-host|desktop|browser-use|node-repl|mobile-shell|chrome-extension|mobile-mcp|web-templates|test-utils)/",
+  "^packages/core/src/(telemetry|ide|lsp|ipc|providers|models|sandbox|config|output|qwen|resources|extension)/",
+  "^packages/core/src/core/(anthropicContentGenerator|geminiContentGenerator|openaiContentGenerator|openaiResponsesContentGenerator|llm-content-generator|loggingContentGenerator)/",
+  "^packages/core/src/core/(baseLlmClient|contentGenerator|geminiRequest|genai-compat|llm-chat|llm-request|logger|message-display-buffer|message-display-dispatcher|modalityDefaults|outbound-dynamic-headers|outbound-session-id|reasoning-effort|reasoning-overrides|request-model|session-start-profiler|stream-guards|stream-transport-retry|tokenLimits|invalid-stream-error|inlineMediaLimit|insightProtocol|dashscope-source-config|anthropic-reasoning|deepseek-reasoning|geminiChat)\\.ts$",
+  "\\.md$",
+  "\\.(png|jpe?g|gif|svg|ico|webp|mp4|zip|css|scss|html|sh|ps1|bat)$"
+ ],
+ "prompt_file": [
+  "^packages/core/src/core/prompts\\.ts$",
+  "^packages/core/src/core/(environmentContext|output-styles|output-style-files)\\.ts$",
+  "^packages/core/src/permissions/classifier-prompts/",
+  "^packages/core/src/memory/prompt\\.ts$",
+  "^packages/core/src/goals/goal-continuation-prompt\\.ts$",
+  "^packages/core/src/(.+/)?[^/]*[Pp]rompts?\\.ts$",
+  "^packages/core/src/(?!skills/)(.+/)?(?!README)[^/]+\\.(md|txt)$"
+ ],
+ "tool": [
+  "^packages/core/src/tools/",
+  "^packages/core/src/permissions/",
+  "^packages/core/src/code-mode/",
+  "^packages/core/src/core/(coreToolScheduler|nonInteractiveToolExecutor|tool-call-arguments|tool-call-preparation|tool-invocation-guard|incomplete-tool-call-args|xml-tool-call-fallback|toolCallIdUtils)\\.ts$",
+  "^packages/core/src/followup/speculationToolGate\\.ts$",
+  "^packages/core/src/goals/goal-tools\\.ts$",
+  "^packages/core/src/services/(tool-exploration-budget|tool-write-origin|fileReadCache)\\.ts$",
+  "^packages/core/src/confirmation-bus/"
+ ],
+ "workflow": [
+  "^packages/core/src/core/(agent-loop|client|turn|turn-budget|turn-interruption|workflow-intent|workflow-mode|plan-mode-entry-policy|plan-mode-shell-policy|permissionFlow|permission-helpers|session-recovery|toolHookTriggers|tool-hook-context|advisor-policy|ask-user-question-restore)\\.ts$",
+  "^packages/core/src/agents/(?!backends/)",
+  "^packages/core/src/subagents/",
+  "^packages/core/src/subagent-runtime\\.ts$",
+  "^packages/core/src/goals/",
+  "^packages/core/src/hooks/",
+  "^packages/core/src/services/(chatCompressionService|compactionInputSlimming|loop-protection|loopDetectionService|postCompactAttachments|cronScheduler|cron-gate|session-execution-engine|session-turn-state|toolUseSummary)\\.ts$",
+  "^packages/core/src/services/microcompaction/",
+  "^packages/core/src/followup/speculation\\.ts$",
+  "^packages/core/src/memory/(extractionAgentPlanner|dreamAgentPlanner|skillReviewAgentPlanner|memory-scoped-agent-config)\\.ts$",
+  "^packages/core/src/utils/(forkedAgent|sideQuery)\\.ts$",
+  "^packages/core/src/followup/suggestionGenerator\\.ts$",
+  "^packages/core/src/managed-runtime/managed-harness-factory\\.ts$"
+ ],
+ "prompt_inline": {
+  "file_regex": [
+   "^packages/core/src/(?!telemetry/|ide/|lsp/|ipc/|config/|providers/|sandbox/)(.+/)?[^/]+\\.[cm]?tsx?$"
+  ],
+  "diff_line_regex": [
+   "^[+-](?!\\s*(//|/?\\*))\\s*(export\\s+)?(const|let|var|readonly|static|private|public)?\\s*_?[A-Z][A-Z0-9_]*(PROMPT|INSTRUCTIONS?|SYSTEM_MESSAGE|PREAMBLE|REMINDER|NOTICE|NUDGE|SUFFIX|DESCRIPTION|GUIDANCE|GUIDELINES?)(?![A-Z0-9_]*(_KEY|_ID|_PATH|_DIR|_FILE|_MAX|_LEN|_LIMIT|_CACHE))[A-Z0-9_]*\\s*(:\\s*[^=]+)?=",
+   "^[+-](?!\\s*(//|/?\\*)).*\\b(description|systemPrompt|systemInstruction|system_prompt|instructions|instruction|promptText|userPrompt|guidance)\\s*[:=]\\s*(\\(|\\[)?\\s*['\"`]",
+   "^[+-](?!\\s*(//|/?\\*)).*\\bYou (are|must|should|have|can|will|MUST|SHOULD|may not|cannot)\\b",
+   "^[+-](?!\\s*(//|/?\\*))\\s*['\"`]?-?\\s*(IMPORTANT|NEVER|ALWAYS|CRITICAL|MUST)\\b",
+   "^[+-](?!\\s*(//|/?\\*)).*</?(system-reminder|system_reminder|instructions?|context|env|rules?|example|task|goal)>"
+  ]
+ },
+ "skill_paths": [
+  "^packages/core/src/skills/",
+  "(^|/)SKILL\\.md$",
+  "^\\.qwen/skills/"
+ ],
+ "test_level_hints": {
+  "unit": [
+   "^packages/.+\\.test\\.[cm]?[jt]sx?$"
+  ],
+  "integration": [
+   "\\.integration\\.test\\.[cm]?[jt]sx?$",
+   "^integration-tests/cli/"
+  ],
+  "e2e": [
+   "^integration-tests/(interactive|terminal-capture)/",
+   "\\.e2e\\.test\\.[cm]?[jt]sx?$"
+  ]
+ },
+ "order_note": "First match wins in 'order'. ci_config and test precede exclude so CI files and test code in excluded packages (e.g. packages/cli) are still reported as test clues. Harness families are limited to packages/core/src (the agent runtime); CLI/TUI, web shells, IDE companions, SDK wrappers, LLM content generators/clients, telemetry, settings, sandbox backends and persistence are NON_HARNESS/EXCLUDED, mirroring the pilot conventions. prompt_file precedes exclude (as in DeepAgents) so prompt templates are not swallowed by the blanket \\.md$ rule or by excluded provider directories, and precedes tool/workflow (most specific first). prompt_inline is an overlay applied to non-test/non-excluded core TypeScript files. integration-tests/ drive the real CLI and may call a live model; they are reported as TEST_CODE with level hint INTEGRATION/E2E so later stages can separate them."
+}

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A016",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "crewai_tools/tools/wait_tool/wait_tool.py WaitTool (new): seconds/reason args, clamps to max_seconds, rejects negative/NaN, never cached; exported from crewai_tools",
+  "test_evidence": "tests/tools/wait_tool_test.py test_caps_long_waits, test_negative_seconds_is_rejected_when_passed_positionally, test_waits_are_never_cached, etc.",
+  "reason": "A new agent-callable tool is added; the new test file asserts its sleep duration, capping, validation and result text.",
+  "notes": "The model-visible description (with cap) is RUNTIME_PROMPT-adjacent and also tested (test_description_explains_when_to_use_it), but the main change is the new tool."
+}

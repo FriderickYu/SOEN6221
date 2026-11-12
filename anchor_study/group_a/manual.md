@@ -55,7 +55,7 @@ Open your assigned CSV in Excel or another spreadsheet editor and save a working
 | `test_added`, `test_modified`, `test_removed` | For correspondence `YES`, mark each applicable operation. A test removed with the behavior it checked can count. |
 | `reason` | A short English explanation that connects the code change to the test, or explains why the evidence supports another judgment. |
 
-To assess a snapshot or fixture update, find the executable test that uses it and check what it compares. When a PR has multiple harness types, assess each type separately. The suggested spreadsheet convention is one row per reviewed type with the same `review_item_id`. The organizer confirms this convention with the Codebook before the round starts. For a PR with no qualifying event, keep its original row and record your judgment.
+To assess a snapshot or fixture update, find the executable test that uses it and check what it compares. Group A uses one row per PR: when a PR has several harness types, select the type that best captures its main behavior change and mention the others in `reason`. For a PR with no qualifying event, keep its original row and record your judgment. The formal study uses one row per candidate event instead (Codebook §1).
 
 ## 4. Worked example
 

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A002",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "tool/tool.py ToolDefinition.acall restored; docstring states SDK internal async dispatch does not call it",
+  "test_evidence": "",
+  "reason": "Restores a public direct-call async wrapper for API compatibility; per the diff it is not on the agent's dispatch path, so agent tool behavior is unchanged.",
+  "notes": "Dispatch code is not in the diff; the NO relies on the added docstring. Could be AMBIGUOUS if a subclass tool or other caller uses acall at runtime."
+}

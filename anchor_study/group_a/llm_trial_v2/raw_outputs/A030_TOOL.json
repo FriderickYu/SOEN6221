@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR7248|TOOL",
+  "review_item_id": "A030",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "enterPlanMode.ts execute(): short 'Plan mode is now active...' llmContent → getPlanModeSystemReminder(getSdkMode()); EnterPlanModeTool.maxOutputChars → Infinity",
+  "test_evidence": "enterPlanMode.test.ts: success/idempotent cases toContain('Plan mode is now active') → toBe(getPlanModeSystemReminder(false)); added 'should return plan-only guidance in SDK mode' and maxOutputChars test",
+  "reason": "The tool's own returned result changes to the full plan-mode reminder (SDK variant in SDK mode); existing tests' expectations were changed and new cases added.",
+  "notes": "The returned reminder is operative guidance delivered as a tool result; classified TOOL per the rule that tool results are not RUNTIME_PROMPT by themselves."
+}

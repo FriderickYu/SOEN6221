@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR6850|WORKFLOW",
+  "review_item_id": "A012",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "RUNTIME_PROMPT",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "agent/core.py _prepare_task_execution: _inject_date_to_task removed; utilities/prompts.py task_execution + _build_date_block: date now appended to built system/standard prompt",
+  "test_evidence": "",
+  "reason": "The change moves the current date from the task description into the assembled agent prompt, which is prompt assembly (RUNTIME_PROMPT), not routing, ordering, retries, stopping, or handoffs.",
+  "notes": "Side effect: with inject_date=True the task.description used as the memory recall query no longer carries the date line, and repeated execute_task calls no longer stack date lines on the task object; treated as part of the prompt-assembly change rather than a separate WORKFLOW change."
+}

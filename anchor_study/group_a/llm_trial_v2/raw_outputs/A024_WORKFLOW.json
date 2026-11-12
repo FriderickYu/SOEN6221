@@ -1,0 +1,16 @@
+{
+  "event_id": "DIAGNOSTIC|langchain-ai_deepagents|PR4808|WORKFLOW",
+  "review_item_id": "A024",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "YES",
+  "code_evidence": "app.py _handle_restart_command + new _run_restart_respawn: awaited respawn on pump → detached task with _connecting/_reconnecting pre-set (input queued, drained on ServerReady), duplicate /restart rejected, raise caught and flags reset",
+  "test_evidence": "test_app.py test_marks_reconnecting_before_detached_respawn_runs, test_message_queued_during_restart_drains_after_server_ready, test_raising_restart_surfaces_error_and_resets_state (replaces removed test_raising_restart_removes_transient_and_propagates)",
+  "reason": "The CLI shell now queues user input during /restart, rejects duplicate restarts and resets state on failure; new tests assert queuing, draining and duplicate rejection, and the propagate-on-raise test was replaced with one asserting the new behavior.",
+  "notes": "The raising-restart test was renamed and rewritten; recorded as added plus removed because exception propagation was retired. Awaiting the task in other existing restart tests is a mechanical edit, not modified."
+}

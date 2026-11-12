@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3582|RUNTIME_PROMPT",
+  "review_item_id": "A011",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "TOOL",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "Inspected definition.py _LITERAL_ARG_HINT_TEMPLATE: text is returned only as the terminal tool's error observation; tool description and TerminalAction field descriptions unchanged.",
+  "test_evidence": "",
+  "reason": "The new hint reaches the model as a tool result (error observation), which is TOOL content, not system instructions or a tool description.",
+  "notes": ""
+}

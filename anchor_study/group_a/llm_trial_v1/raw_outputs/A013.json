@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A013",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "daytona_sandbox_tool/: new DaytonaExecTool, DaytonaFileTool, DaytonaPythonTool (+DaytonaBaseTool) exported in crewai_tools __init__: absent -> new callable sandbox tools",
+  "test_evidence": "No test files in changed-file list",
+  "reason": "The PR adds new agent-callable sandbox tools with their own schemas and results, but the complete diff changes no automated test.",
+  "notes": "New model-visible tool descriptions are part of the new tools; tool.specs.json is generated metadata, not a test."
+}

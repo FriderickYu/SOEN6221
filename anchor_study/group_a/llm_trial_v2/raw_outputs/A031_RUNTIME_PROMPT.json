@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR6674|RUNTIME_PROMPT",
+  "review_item_id": "A031",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "subagents.py TaskTools.bind: task tool description + _DELEGATION_CONTRACT; _compile_fresh: system_prompt → _SUBAGENT_CONTRACT + spec system_prompt; defaults/AGENTS.md delegation paragraph rewritten",
+  "test_evidence": "",
+  "reason": "New delegation guidance reaches the main model via the task tool description and fresh subagents via their system prompt; the PR changes no test file.",
+  "notes": ""
+}

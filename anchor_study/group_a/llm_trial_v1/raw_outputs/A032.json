@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A032",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "tool_resolver.py _resolve_native(server_reference) + mcp_native_tool.py MCPNativeTool.server_reference: new read-only attribute, no consumer in diff",
+  "test_evidence": "",
+  "reason": "The PR only stores the AMP slug as metadata on MCP tools; tool naming, schema, execution, results and resolution are unchanged and nothing in the diff reads the new attribute.",
+  "notes": "Added tests in test_amp_mcp.py check the new attribute, but no in-scope behavior changes."
+}

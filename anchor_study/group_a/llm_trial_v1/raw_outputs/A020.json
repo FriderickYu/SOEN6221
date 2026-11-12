@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A020",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "store_archive.py _register()/append() + _compatible_scope(): legacy Slack thread session with parent-channel scope raised ValueError → accepted, writes kept under stored scope",
+  "test_evidence": "test_store_archive.py test_legacy_slack_session_accepts_parent_scope_without_moving_history, test_empty_legacy_slack_registration_accepts_parent_scope, test_legacy_scope_compatibility_rejects_other_scopes_and_deleting_sessions",
+  "reason": "Turn persistence for legacy Slack thread sessions now succeeds instead of failing, changing the conversation state carried across turns; new tests assert the append, storage scope, and rejected transitions.",
+  "notes": "Could be read as TOOL since the archive backs list/search conversation tools, but the change is in host-side turn persistence, not in a tool's contract. README edit is documentation only."
+}

@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3703|WORKFLOW",
+  "review_item_id": "A015",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "local_conversation.py run()/arun(): no cost stop → halt with ERROR + MaxBudgetReached when max_budget_per_run exceeded; manager.py _create_task passes inherited/definition budget to sub-conversation; _run_task: ERROR sub-run reported as empty completed → task.set_error",
+  "test_evidence": "test_agent_status_transition.py test_execution_status_error_on_max_budget, test_finished_preserved_even_when_over_budget; test_task_manager.py TestTaskManagerBudget, TestRunErrorSurfacing",
+  "reason": "New added tests assert the budget halt, FINISHED preservation and budget inheritance by sub-agents; the _run_task error branch itself is only covered via its _run_error_detail helper.",
+  "notes": ""
+}

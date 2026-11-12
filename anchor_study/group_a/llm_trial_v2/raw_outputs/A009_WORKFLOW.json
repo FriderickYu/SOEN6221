@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR9987|WORKFLOW",
+  "review_item_id": "A009",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "TOOL;RUNTIME_PROMPT",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "workflow.ts getConfirmationDetails/getDescription: label 'Saved workflow' vs 'Generated workflow script' only; permissionRules unchanged; workflow-saved.ts trusted-root change is inside the Workflow tool call",
+  "test_evidence": "",
+  "reason": "The trusted-root change is visible when the Workflow tool is called alone (TOOL) and the description edits are RUNTIME_PROMPT; the approval surface only changes the human-facing label, not the approval decision.",
+  "notes": ""
+}

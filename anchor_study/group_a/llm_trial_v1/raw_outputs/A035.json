@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A035",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "YES",
+  "code_evidence": "agent_context.py _load_auto_skills + local_conversation.py project-skill merge + resolver.py _apply_disabled_skills/_build_openhands_settings: skill_refs allow-list (default none) + embedded skills → disabled_skills deny-list over catalog (default all) with load_project_skills=True",
+  "test_evidence": "test_agent_context.py test_disabled_skills_drops_named_skill; test_repo_root_project_skills.py test_disabled_skills_drops_project_skill_at_lazy_merge; test_resolver.py test_disabled_skills_excludes_named, test_dry_run_skill_verdict_matches_real_resolve (modified); removed test_embedded_skills_compose_with_filtered_discovered, test_acp_skill_refs_none_includes_all_discovered",
+  "reason": "Which skill instructions get injected into the agent context changes from an allow-list to a deny-list, with project skills now loaded; added and rewritten tests assert the resulting skill sets, and tests for the retired allow-list and embedded-skill paths are removed.",
+  "notes": "Also WORKFLOW: DanglingSkillRef launch failure (422) removed; conversation_service forces llm.stream=True for profile launches; LLM completion/responses now fall back to non-streaming instead of raising ValueError without on_token (test_llm_streaming_without_callback_degrades). Profile store cipher/secret removal is not harness. Classifying skill content as operative instructions is an inference: the diff shows skills reach the model context but does not show the prompt-rendering code."
+}

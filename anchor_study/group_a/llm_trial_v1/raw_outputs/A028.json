@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A028",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "gemini/completion.py _finalize_streaming_response(): streaming tool calls returned as OpenAI-style dicts → raw types.Part (keeps thought_signature)",
+  "test_evidence": "",
+  "reason": "Response conversion for one model API (Gemini streaming) is model layer; the diff shows no change to which tools run, ordering, or stopping, only provider-format fidelity.",
+  "notes": "Executor handling via raw_tool_call_parts is described but not in the diff; a reviewer counting the avoided 400 as a continue/stop change could argue WORKFLOW."
+}

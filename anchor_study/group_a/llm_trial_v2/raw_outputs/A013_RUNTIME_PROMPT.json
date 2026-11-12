@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR5530|RUNTIME_PROMPT",
+  "review_item_id": "A013",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "TOOL",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "Inspected daytona_*_tool.py descriptions/schemas and crewai_tools/__init__.py; no existing system prompt, tool description, or prompt assembly logic changed",
+  "test_evidence": "",
+  "reason": "The only model-visible text is the description bundled with newly added tools, which belongs to the new TOOL capability; no existing operative instruction or its selection/assembly changes.",
+  "notes": "Doubt: one could read the new tool descriptions (e.g., chunked 'append' guidance) as new model-visible instructions; judged integral to the new tool."
+}

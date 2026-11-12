@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR6366|WORKFLOW",
+  "review_item_id": "A037",
+  "candidate_harness_type": "WORKFLOW",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "graph.py create_deep_agent + subagents.py create_sub_agent: scrub in FilesystemMiddleware.wrap_model_call → UnsupportedContentMiddleware appended last, so it checks the runtime request.model and now also runs in subagents",
+  "test_evidence": "test_end_to_end.py TestMultimodalProfileScrubRuntimeModelSwitch (test_switch_to_text_only_model_scrubs_image etc.), TestMultimodalProfileScrubSubagents.test_subagents_get_the_filter",
+  "reason": "Filtering of model-input blocks between steps now follows the model chosen at call time and also applies to subagents; new end-to-end tests assert what the runtime-swapped model and the subagent model receive.",
+  "notes": "Deleted unit tests of _file_block_supported/_scrub_unsupported_multimodal_content checked logic that was moved, not retired, so removed=NO; the new url case in test_file_reference_reaches_model_unchanged checks unchanged behavior."
+}

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A040",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "cli/app.py _show_whats_new(): banner 'Updated to vX' → 'Now running vX' for editable installs",
+  "test_evidence": "",
+  "reason": "The change only alters a CLI UI banner shown to the user; no tool, execution flow or model instruction is affected.",
+  "notes": ""
+}

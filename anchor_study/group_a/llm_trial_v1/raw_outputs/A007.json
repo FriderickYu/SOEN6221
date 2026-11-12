@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A007",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "mcp_tools.py _build_transport()/_make_stateless_tool()/resolve_and_load_mcp_tools(): stdio MCP server cwd inherited backend dir → defaults to ProjectContext.user_cwd for project/explicit configs",
+  "test_evidence": "test_mcp_tools.py test_stdio_session_cwd, test_stdio_cwd_follows_winning_config, test_global_stdio_server_ignores_project_module",
+  "reason": "The execution environment (working directory) of MCP tool subprocesses changes; new tests invoke the tools and assert the resulting cwd and relative file access.",
+  "notes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A012",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "YES",
+  "code_evidence": "prompts.py task_execution() + new _build_date_block(); agent/core.py _inject_date_to_task removed: date appended to task.description → appended to system/combined prompt",
+  "test_evidence": "test_agent_inject_date.py added test_inject_date_reaches_system_prompt_on_kickoff/_on_task_execution/_without_system_prompt etc.; removed test_agent_inject_date etc.",
+  "reason": "Prompt assembly now injects the date block into the system or combined prompt instead of the task description; new tests assert the date in LLM messages, and old tests of the retired _inject_date_to_task path were deleted.",
+  "notes": "Old and new tests have different names, so new ones are recorded as added and old ones as removed because the task-description injection was retired."
+}

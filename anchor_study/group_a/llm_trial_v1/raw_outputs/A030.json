@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A030",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "coreToolScheduler.ts schedule(), Session.ts runToolCalls, nonInteractiveCli.ts + findPlanModeEntryBatchBoundaryIndex(): batch siblings of enter_plan_mode ran → denied with EXECUTION_DENIED",
+  "test_evidence": "coreToolScheduler.test.ts 'isolates enter_plan_mode as a batch boundary...', 'keeps siblings suppressed when enter_plan_mode itself fails'; Session.test.ts and nonInteractiveCli.test.ts isolation tests; plan-mode-entry-policy.test.ts",
+  "reason": "The scheduler, ACP, and headless loops now let only enter_plan_mode run in a mixed batch and deny its siblings; new tests assert that siblings are not executed and get the skip denial in order.",
+  "notes": "Also TOOL: enter_plan_mode now returns the full getPlanModeSystemReminder() text with unlimited maxOutputChars (enterPlanMode.test.ts expectations modified). Persistence-gate/offload exemption is WORKFLOW-adjacent and covered by the scheduler test."
+}

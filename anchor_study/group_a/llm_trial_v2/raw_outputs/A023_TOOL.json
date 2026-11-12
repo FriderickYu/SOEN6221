@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR7833|TOOL",
+  "review_item_id": "A023",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "NO",
+  "test_removed": "NO",
+  "code_evidence": "shell.ts executeBackground settle: outputStream.end() then immediate registry complete/fail/cancel → endStreamThenSettle() waits for 'finish'/'error'/10s timeout before transition",
+  "test_evidence": "shell.test.ts 'background settle waits for the output stream flush': holds transition until finish / transitions on error / transitions after flush timeout",
+  "reason": "The background shell tool now reports a terminal status only after its output file is flushed; three new tests assert registry.complete is withheld until finish, error, or timeout.",
+  "notes": "Promote path is a pure extraction (unchanged); default stream mock gaining once() is setup only, not a modified check."
+}

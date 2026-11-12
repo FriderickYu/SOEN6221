@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR9987|TOOL",
+  "review_item_id": "A009",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "RUNTIME_PROMPT",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "workflow-saved.ts readWorkflowFileSecurely + getWorkflowScriptRoots: scriptPath trusted roots = 2 saved dirs → plus <projectDir>/workflows/generated; refusal error now lists checked/refused roots",
+  "test_evidence": "workflow-saved.test.ts 'generated-scripts root' block (reads scriptPath under root, nested, sibling/symlink refusals) and subprocess contract test; existing symlinked-root tests' error expectations updated",
+  "reason": "The Workflow tool's scriptPath loader now accepts scripts under the generated root with a changed refusal message; new tests check acceptance and refusals, and existing tests' expected error text changed.",
+  "notes": "Path from WorkflowRunner.start(scriptPath) to resolveSavedWorkflowScript is not shown; in-script workflow({scriptPath}) and PR description establish the loader path. Confirmation-dialog/getDescription labels are UI-only and not counted."
+}

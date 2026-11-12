@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR3703|RUNTIME_PROMPT",
+  "review_item_id": "A015",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "WORKFLOW",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "Inspected all diffs: no system prompt, template or model-visible tool description changed; AgentDefinition.max_budget_per_run Field description is config metadata",
+  "test_evidence": "",
+  "reason": "The PR adds a run cost budget, sub-agent budget inheritance and error surfacing (WORKFLOW); the budget error detail is a task result, not operative instructions.",
+  "notes": ""
+}

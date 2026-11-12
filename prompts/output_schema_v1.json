@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Harness-change annotation record (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_item_id",
+    "behavior_changed",
+    "reviewed_harness_type",
+    "test_correspondence",
+    "test_added",
+    "test_modified",
+    "test_removed",
+    "code_evidence",
+    "test_evidence",
+    "reason",
+    "notes"
+  ],
+  "properties": {
+    "review_item_id": { "type": "string" },
+    "behavior_changed": { "enum": ["YES", "NO", "AMBIGUOUS"] },
+    "reviewed_harness_type": { "enum": ["TOOL", "WORKFLOW", "RUNTIME_PROMPT", ""] },
+    "test_correspondence": { "enum": ["YES", "NO", "AMBIGUOUS", "NA"] },
+    "test_added": { "enum": ["YES", "NO", ""] },
+    "test_modified": { "enum": ["YES", "NO", ""] },
+    "test_removed": { "enum": ["YES", "NO", ""] },
+    "code_evidence": { "type": "string" },
+    "test_evidence": { "type": "string" },
+    "reason": { "type": "string" },
+    "notes": { "type": "string" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A014",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "e2b_sandbox_tool/e2b_exec_tool.py, e2b_python_tool.py, e2b_file_tool.py, e2b_base_tool.py: none → new E2BExecTool/E2BPythonTool/E2BFileTool with sandbox lifecycle, exported in crewai_tools __init__",
+  "test_evidence": "No test files in changed-file list",
+  "reason": "The PR adds three new agent-callable sandbox tools; the diff is complete and contains no test changes.",
+  "notes": "New tool descriptions in tool.specs.json are part of the new tools, not a separate runtime-prompt change."
+}

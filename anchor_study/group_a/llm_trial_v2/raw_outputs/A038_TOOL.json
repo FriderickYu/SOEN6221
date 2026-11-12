@@ -1,0 +1,16 @@
+{
+  "event_id": "langchain-ai_deepagents|PR3036|TOOL",
+  "review_item_id": "A038",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "other_harness_types": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "new middleware/permissions.py: re-exports FilesystemPermission from middleware.filesystem; no logic added",
+  "test_evidence": "",
+  "reason": "An import-path alias for SDK users leaves filesystem tool permissions, execution and results unchanged.",
+  "notes": ""
+}

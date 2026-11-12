@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A038",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "new middleware/permissions.py: re-exports FilesystemPermission from middleware/filesystem, no logic",
+  "test_evidence": "",
+  "reason": "An import-path re-export for backwards compatibility leaves tool access rules and execution unchanged.",
+  "notes": ""
+}

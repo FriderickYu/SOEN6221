@@ -1,0 +1,16 @@
+{
+  "event_id": "QwenLM_qwen-code|PR5433|RUNTIME_PROMPT",
+  "review_item_id": "A006",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "prompts.ts getCoreSystemPrompt 'Plan before uncertain work': enter plan mode when needed → do not enter plan mode without user opt-in; enterPlanMode.ts enterPlanModeToolDescription: use before uncertain work → only after explicit user request",
+  "test_evidence": "prompts.test.ts 'does not tell the model to enter plan mode without user opt-in'; enterPlanMode.test.ts 'should require user opt-in in the tool description'; prompts.test.ts.snap updated for existing system-prompt snapshot tests",
+  "reason": "System prompt guidance and the model-visible enter_plan_mode description now require user opt-in; new tests assert the new wording and absence of the old, and existing snapshots changed expectation.",
+  "notes": ""
+}

@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A039",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "NO",
+  "code_evidence": "agent/base.py _load_soul_md + _resolved_template_kwargs; system_prompt.j2: hardcoded identity line → <SOUL>{{ soul_content }}</SOUL> from ~/.openhands/SOUL.md or default",
+  "test_evidence": "test_soul_md.py test_load_soul_md_*; test_prompt_snapshot.py test_soul_default_snapshot/test_soul_custom_snapshot (soul__*.txt); updated MATRIX snapshots with <SOUL> tags",
+  "reason": "System-prompt identity is now loaded from SOUL.md and wrapped in <SOUL> tags; new loader and snapshot tests are added and existing snapshot expectations changed.",
+  "notes": ""
+}

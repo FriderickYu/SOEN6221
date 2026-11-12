@@ -1,0 +1,13 @@
+{
+  "review_item_id": "A010",
+  "behavior_changed": "NO",
+  "reviewed_harness_type": "",
+  "test_correspondence": "NA",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "telemetry.py Telemetry.set_tracer(): global TracerProvider install -> flag only; span methods trace.get_tracer -> self.provider.get_tracer; detection moved to crewai_core.runtime_env",
+  "test_evidence": "",
+  "reason": "Only OpenTelemetry telemetry wiring and span attributes change; no agent-callable tool, execution-flow decision, or model-visible instruction is affected.",
+  "notes": "Tests added/modified (test_tracer_isolation.py, test_runtime_env.py, test_smoke.py) cover telemetry isolation only, which is out of scope."
+}

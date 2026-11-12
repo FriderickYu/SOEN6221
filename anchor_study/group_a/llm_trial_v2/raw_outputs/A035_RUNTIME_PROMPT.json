@@ -1,0 +1,16 @@
+{
+  "event_id": "OpenHands_software-agent-sdk|PR4018|RUNTIME_PROMPT",
+  "review_item_id": "A035",
+  "candidate_harness_type": "RUNTIME_PROMPT",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "RUNTIME_PROMPT",
+  "other_harness_types": "WORKFLOW",
+  "test_correspondence": "YES",
+  "test_added": "YES",
+  "test_modified": "YES",
+  "test_removed": "YES",
+  "code_evidence": "resolver._build_openhands_settings/_apply_disabled_skills: default skill_refs=[] (no discovered skills) + embedded skills → all discovered minus disabled_skills, load_project_skills=True; _build_acp_settings: skill_refs skills → none, load_project_skills=True; AgentContext._load_auto_skills + LocalConversation project merge: new disabled_skills filter",
+  "test_evidence": "test_agent_context.py test_disabled_skills_drops_named_skill; test_repo_root_project_skills.py test_disabled_skills_drops_project_skill_at_lazy_merge; test_resolver.py test_disabled_skills_excludes_named, test_openhands_resolve_sets_load_project_skills added, test_dry_run_skill_verdict_matches_real_resolve modified, test_skill_refs_empty_includes_none and test_embedded_skills_compose_with_filtered_discovered removed",
+  "reason": "Which skills are injected into the model's system prompt changes (default all discovered, deny-list filter, project skills enabled, ACP skills dropped); added tests assert the filtered skill sets, existing ones are updated, and removed tests checked retired allow-list/embedded-skill selection.",
+  "notes": "Skills reach the model via AgentContext.get_system_message_suffix / to_acp_prompt_context (pre-change context)."
+}

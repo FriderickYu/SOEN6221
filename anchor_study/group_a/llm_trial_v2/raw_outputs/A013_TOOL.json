@@ -1,0 +1,16 @@
+{
+  "event_id": "crewAIInc_crewAI|PR5530|TOOL",
+  "review_item_id": "A013",
+  "candidate_harness_type": "TOOL",
+  "behavior_changed": "YES",
+  "reviewed_harness_type": "TOOL",
+  "other_harness_types": "",
+  "test_correspondence": "NO",
+  "test_added": "",
+  "test_modified": "",
+  "test_removed": "",
+  "code_evidence": "daytona_sandbox_tool/: none → new DaytonaExecTool, DaytonaPythonTool, DaytonaFileTool (+ DaytonaBaseTool sandbox lifecycle), exported in crewai_tools/__init__.py",
+  "test_evidence": "No test files in changed-file list; tool.specs.json is generated metadata, not an executable check",
+  "reason": "The PR adds three new agent-callable sandbox tools with argument schemas and results; no automated test is added or changed for them.",
+  "notes": "New tools' model-visible descriptions are treated as part of the new TOOL capability, not a separate RUNTIME_PROMPT change."
+}
