@@ -24,6 +24,33 @@ A cleanup, rename, dependency update, or refactor can qualify if the diff change
 
 For a runtime prompt, establish that the changed text or assembly logic affects instructions actually delivered to the model. Evidence that the model received different operative instructions is sufficient. The review does not require an observed change in a model response.
 
+### 2.1 Model and provider settings
+
+Model catalogs, prices, display names, default sampling parameters, context-window values, provider feature flags, and code that converts requests or responses for one model API belong to the model layer, not the harness. Changes there are `NO` by default.
+
+Record `YES` only when the diff shows that the setting changes a harness decision on an existing runtime path, such as which tools are offered, when the agent summarizes, stops, or retries, or which instructions are sent. The effective value must differ from what the same model used before the PR. A new catalog entry that repeats the previous default changes nothing. Classify a qualifying change by the decision it affects, usually `WORKFLOW`.
+
+A change to a tool's own definition, such as its argument schema, stays `TOOL` even when its purpose is provider compatibility.
+
+| Scenario | Decision |
+|---|---|
+| A model's price per token is updated. | `NO` |
+| The default temperature for one model changes from 0.7 to 0.2. | `NO` |
+| Replies from one provider are now converted to the shared message format with a renamed field. | `NO` |
+| The default maximum number of agent steps changes from 30 to 50 for all agents. | `YES`, `WORKFLOW` |
+
+### 2.2 Formatting in model-visible content
+
+Text the model receives, such as a tool result, an error returned to the model, or a prompt, is in scope even when a shared formatting function that also serves the display produces it. Trace whether the changed output reaches the model. If it reaches only people, such as the terminal, user interface, or logs, record `NO`.
+
+When the text reaches the model, record `YES` only when the information changes: a different value, field, item, or guidance about what to do next. Record `NO` when the same information is presented differently, such as spacing, punctuation, unit labels, or rounding that states the same quantity. Classify a qualifying change by where the text appears: the tool's own result is `TOOL`, an instruction is `RUNTIME_PROMPT`, and content added by a shared layer between calls is `WORKFLOW` (see §3.1).
+
+| Scenario | Decision |
+|---|---|
+| A date in a tool result changes from "2026-01-05" to "Jan 5, 2026". | `NO` |
+| A tool's error message now tells the model which argument to fix. | `YES`, `TOOL` |
+| A progress bar shown only in the terminal changes style. | `NO` |
+
 ## 3. Assign the harness type
 
 Use `reviewed_harness_type` when the evidence supports a type. Classify the changed behavior by its runtime effect. A single file can contain several types.
@@ -37,6 +64,26 @@ Use `reviewed_harness_type` when the evidence supports a type. Classify the chan
 If more than one harness type qualifies, select the type that best captures the PR's main behavior change. Base the choice on the runtime effect shown in the diff.
 
 Leave the type blank when `behavior_changed` is `NO` or `AMBIGUOUS`. If an in-scope change is clear but its type is still uncertain, retain `behavior_changed = YES`, leave the type blank, and explain the competing interpretations in `reason` for adjudication.
+
+### 3.1 Tool versus Workflow
+
+Ask: *would the change be visible if this one tool were called alone with the same input?*
+
+- **Yes → `TOOL`.** The change happens inside the call: whether the tool is offered, its accepted arguments, its execution environment or permissions, its execution, its failure behavior, or the result the tool itself returns.
+- **No → `WORKFLOW`.** The change happens around or between calls: whether, when, or in what order calls run; how results are filtered, stored, or reformatted after the tool returns and before the next model turn; how state is carried between steps; whether the task continues or stops; or how work is handed to another agent.
+
+Code that applies to all tool calls or results, such as middleware, schedulers, executors, or the agent loop, is usually `WORKFLOW` unless it changes one tool's own contract. The file location does not decide the type.
+
+**Subagents.** Changes to which subagents work can be handed to, how the handoff happens, or how a subagent's result returns to the parent are `WORKFLOW`. A change to the delegation tool's own arguments is `TOOL`. A change to its model-visible description is `RUNTIME_PROMPT`.
+
+| Scenario | Type |
+|---|---|
+| A search tool now returns at most 20 results instead of 10. | `TOOL` |
+| A file-reading tool now refuses files larger than 5 MB. | `TOOL` |
+| Commands run by the shell tool now time out after 60 seconds instead of 120. | `TOOL` |
+| A shared layer now adds a timestamp to every tool result before the next model turn. | `WORKFLOW` |
+| The agent now stops the task after three failed tool calls in a row. | `WORKFLOW` |
+| The parent agent now waits for all subagents to finish before it writes the final answer. | `WORKFLOW` |
 
 ## 4. Decide whether a test change corresponds
 
@@ -68,7 +115,14 @@ Evidence for one affected behavior can establish `YES` even if another subchange
 | `test_added`, `test_modified`, `test_removed` | When correspondence is `YES`, set each applicable operation to `YES` and the other operations to `NO`. Leave all three blank for other correspondence labels. |
 | `reason` | In concise English, explain the before/after behavior and why the test change corresponds, fails to correspond, or cannot be assessed. State the evidence gap when a decision is ambiguous. |
 
-Classify operations at the level of the corresponding check. A new test in an existing file is added. A new case or expectation in an existing parameterized test is modified. A snapshot update that changes an existing test's expectation is modified. A removed test for retired behavior is removed. More than one operation can apply to one event.
+### 5.1 Classifying test operations
+
+Classify operations at the level of the corresponding check. Compare the PR's base with its final merged state, as shown in **Files changed**, and ignore edits made between commits inside the PR. Count only checks that correspond to the selected behavior. More than one operation can apply to one event.
+
+- **Added:** a test function or test case that did not exist at the base, including a new test in an existing file. A test that is new in the final diff is added even if later commits in the PR edited it.
+- **Modified:** a test that existed at the base and whose expectation, input, or steps for the changed behavior differ in the final state. This includes a new case or expectation in an existing parameterized test, a snapshot update that changes an existing test's expectation, and an existing test rewritten under the same name to check the new behavior.
+- **Not modified:** edits to setup, mocks, fixtures, helpers, imports, names, or formatting that only keep a test running without changing what it checks about the changed behavior. A changed helper or expected output counts only when an existing test uses it to check the changed behavior (see 4).
+- **Removed:** a test that existed at the base, is gone in the final state, and checked behavior that the same PR retires. When a new test with a different name replaces a deleted one, record the new test as added and the old test as removed only if its behavior was retired.
 
 ## 6. Worked cases
 

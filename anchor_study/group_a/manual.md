@@ -12,7 +12,10 @@ Before the first round, the organizer gives both reviewers the same draft Codebo
 * **I fully understand that, this work may be a little bit challenge. Especially you need to examine source code. You can use AI Agents to assist you to complete this work. Nevertheless, don't only use AI tools to directly complete this work without any interventions.**
   * **Here is a good suggestion. If you want to use AI Agent to assist. First, let AI Agent read all materials, including the proposal, `anchor_study/`, specifically `group_a/`, `CODEBOOK.md`, `manual.md`.**
   * **After AI Agents complete its material reading. You can proceed the annotation process. Checking the PR source code first please, if you don not exactly know what is going on, which is alright. In this step, you can ask AI Agents towards one specific row each time, after the AI Agent gives you answer, you need to check it on PR source code based on the evidence.**
-  * **Modifying in tool module, doesn't mean it belongs to tool harness type.**
+  * **Modifying a tool module does not by itself make a change `TOOL`, and code outside a tool can still be `TOOL`. Use the test in Codebook 3.1: if calling the tool alone with the same input would show the change, choose `TOOL`; if the change happens around or between calls (ordering, filtering or storing results, carrying state, continuing or stopping, handing work to a subagent), choose `WORKFLOW`.**
+  * **Model and provider settings (model lists, prices, context limits, provider adapters) are `NO` unless the diff shows they change a harness decision, such as when the agent summarizes or stops. See Codebook 2.1.**
+  * **A formatting change counts only when the text reaches the model and the information itself changes. The same information shown differently is `NO`. See Codebook 2.2.**
+  * **For `test_added`, `test_modified`, and `test_removed`, compare the PR's base with its final state in Files changed. Edits to mocks, helpers, or setup alone are not "modified". See Codebook 5.1.**
   * **In conclusion, AI agents should serve as assistants rather than decision-makers or operators.**
 
 
