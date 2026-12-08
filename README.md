@@ -1,6 +1,6 @@
 # SOEN 6221 Harness Changes and Test Maintenance in AI Agents
 
- *Agent Harness Changes and Corresponding Automated-Test Updates: An Empirical Study*
+ *Automated-Test Co-Change in Open-Source LLM-Agent Systems*
 
 When developers change how an AI agent operates, do they also update the tests that check its behavior?
 
